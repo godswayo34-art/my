@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - My School</title>
+  <link rel="stylesheet" href="styles_2.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🏫 My School</h1>
+    <p>Contact & Admission</p>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index_2.html">Home</a>
+    <a href="about_2.html">About Us</a>
+    <a href="courses_2.html">Courses</a>
+    <a href="teachers_2.html">Teachers</a>
+    <a href="gallery_2.html">Gallery</a>
+    <a href="contact_2.html" class="active">Contact</a>
+    <a href="portal_2.html">Staff Portal</a>
+  </nav>
+
+  <main>
+    <div class="contact-grid">
+      <section class="panel">
+        <h2>Contact Us / Admission Form 📝</h2>
+        <p class="note">Fill in the form and WhatsApp will open with your details ready to send to the school.</p>
+        <form onsubmit="sendContact(event)">
+          <div class="form-grid">
+            <div>
+              <label for="cName">Student Full Name *</label>
+              <input id="cName" type="text" required placeholder="e.g. Ama Mensah">
+            </div>
+            <div>
+              <label for="cPhone">Parent Phone *</label>
+              <input id="cPhone" type="tel" required placeholder="e.g. 055 000 0000">
+            </div>
+            <div class="full">
+              <label for="cClass">Class You Want</label>
+              <input id="cClass" list="classList" placeholder="e.g. JHS 1">
+              <datalist id="classList">
+                <option>Creche</option><option>Nursery 1</option><option>Nursery 2</option>
+                <option>KG 1</option><option>KG 2</option><option>Class 1</option><option>Class 2</option>
+                <option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option>
+                <option>JHS 1</option><option>JHS 2</option><option>JHS 3</option>
+              </datalist>
+            </div>
+            <div class="full">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" rows="4" placeholder="Write your message..."></textarea>
+            </div>
+          </div>
+          <button class="submit" type="submit">Submit Application →</button>
+          <p class="status" id="cStatus" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h2>Get in touch</h2>
+        <div class="info-box" style="margin-top:12px">
+          <small>Phone / WhatsApp</small>
+          <strong><a href="tel:+233265951961">026 595 1961</a></strong>
+        </div>
+        <div class="info-box" style="margin-top:12px">
+          <small>Location</small>
+          <strong>Accra, Ghana</strong>
+        </div>
+        <div class="info-box" style="margin-top:12px">
+          <small>Quick chat</small>
+          <strong><a href="https://wa.me/233265951961" target="_blank" rel="noopener">Message us on WhatsApp</a></strong>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">© 2026 My School · Accra, Ghana · 026 595 1961</footer>
+
+  <script>
+    const SCHOOL_WHATSAPP = '233265951961';
+
+    function sendContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const cls = document.getElementById('cClass').value.trim();
+      const msg = document.getElementById('cMsg').value.trim();
+      const status = document.getElementById('cStatus');
+
+      if (!name || !phone) {
+        status.style.color = '#C0392B';
+        status.textContent = 'Please enter the student name and parent phone number.';
+        return;
+      }
+
+      const text = 'ADMISSION ENQUIRY - MY SCHOOL\n' +
+        'Student: ' + name + '\n' +
+        'Parent Phone: ' + phone + '\n' +
+        'Class Wanted: ' + (cls || '-') + '\n' +
+        'Message: ' + (msg || '-');
+
+      window.open('https://wa.me/' + SCHOOL_WHATSAPP + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      status.style.color = '#1E7B45';
+      status.textContent = 'WhatsApp is opening with your details. Press send there to complete your enquiry.';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

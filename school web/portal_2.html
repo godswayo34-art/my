@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My School - Teacher Portal</title>
+<style>
+  :root{--purple:#5B2A86;--purple-dark:#3F1B63;--gold:#FFD93D;--ink:#2B2238;--muted:#5E5573;--line:rgba(255,255,255,.6);--shadow:0 8px 32px rgba(31,20,60,.18)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;
+    background:linear-gradient(135deg,#2A1247 0%,#5B2A86 35%,#9254B9 65%,#E9D5FF 100%) fixed}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(circle at 12% 18%,rgba(255,217,61,.45),transparent 38%),
+      radial-gradient(circle at 88% 45%,rgba(255,255,255,.40),transparent 40%),
+      radial-gradient(circle at 35% 92%,rgba(199,125,255,.55),transparent 42%)}
+  .glass-strong,.glass,.card,.stat,.add-box,.add-box-finance,.add-box-head,.total-box,.modal-box,.drawer,.rc-card,.receipt-sheet{
+    background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid var(--line);box-shadow:var(--shadow)}
+  header{background:rgba(63,27,99,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;text-align:center;padding:22px 16px;
+    border-radius:0 0 28px 28px;position:sticky;top:0;z-index:10;box-shadow:var(--shadow)}
+  header h1{font-size:1.9rem;letter-spacing:1px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+  header p{opacity:.92}
+  nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 14px;background:rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
+  nav a{color:var(--purple);text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.6);padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);cursor:pointer}
+  nav a:hover{background:rgba(255,255,255,.9)}
+  nav a.active{background:var(--purple);color:#fff}
+  .wrap{width:100%;max-width:960px;margin:20px auto;padding:0 15px;flex:1}
+  .glass{border-radius:24px;padding:24px;margin-bottom:18px;color:var(--ink)}
+  .glass h2,.glass h3{color:var(--purple)}
+  h2,h3{color:var(--purple)}
+  input,select,textarea{width:100%;padding:12px 14px;margin:6px 0 10px;border:1px solid rgba(91,42,134,.25);border-radius:14px;
+    background:rgba(255,255,255,.8);font:inherit;font-size:14px;color:var(--ink);outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(91,42,134,.18)}
+  label{display:block;font-size:13px;font-weight:700;color:var(--purple)}
+  .btn{width:100%;padding:13px;border:none;border-radius:14px;cursor:pointer;font-size:15px;font-weight:700;color:#fff;margin-top:8px;background:var(--purple);box-shadow:0 6px 18px rgba(91,42,134,.3)}
+  .btn:hover{background:var(--purple-dark)}
+  .btn.green{background:#00A651}.btn.orange{background:#FF8A00}.btn.red{background:#D32F2F}
+  .btn.purple{background:#7B2CBF}.btn.dark{background:#333}.btn.gold{background:#B8860B}
+  .small-btn{padding:7px 10px;border:none;border-radius:10px;cursor:pointer;font-weight:700;color:#fff;font-size:12px;margin:2px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+  .tabs button{flex:1;min-width:110px;padding:11px;border:1px solid rgba(255,255,255,.7);border-radius:14px;background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-weight:700;cursor:pointer;color:var(--purple)}
+  .tabs button.active{background:var(--purple);color:#fff}
+  .card{border-radius:18px;padding:12px 14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{display:inline-block;padding:5px 12px;border-radius:20px;background:var(--gold);color:#000;font-size:12px;font-weight:700}
+  .gallery{display:flex;gap:12px;flex-wrap:wrap}
+  .gallery-item{flex:1;min-width:220px;background:rgba(255,255,255,.75);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .gallery-item img,.gallery-item video,.gallery-item iframe{width:100%;height:170px;object-fit:cover;display:block;border:none}
+  .gallery-item .caption{padding:10px 12px;font-size:13px;font-weight:600;color:var(--purple);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .stat{flex:1;min-width:140px;border-radius:18px;padding:16px;text-align:center}
+  .stat small{color:var(--muted)}.stat h2{font-size:26px;color:var(--purple);margin:6px 0}
+  .overall{background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:16px;margin-top:16px}
+  .add-box{border-radius:20px;padding:18px;background:rgba(255,248,225,.7)}
+  .add-box-finance{border-radius:20px;padding:18px;background:rgba(232,245,233,.7)}
+  .add-box-head{border-radius:20px;padding:18px;background:rgba(255,243,205,.7)}
+  .change-pic-box{border-radius:16px;padding:14px;margin:10px 0;background:rgba(243,234,253,.85);border:1px dashed var(--purple)}
+  .total-box{border-radius:14px;padding:12px;margin-top:10px;font-weight:700;color:var(--purple);text-align:center}
+  .subject-chip{display:inline-block;background:var(--purple);color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin:2px}
+  .subject-chip.green{background:#00A651}
+  .chip-box{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chip{padding:8px 12px;border-radius:20px;border:2px solid #EDE7F6;background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+  .chip.selected{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .table-wrap{overflow-x:auto;margin-top:12px;border-radius:16px}
+  table{width:100%;border-collapse:collapse;min-width:750px;background:rgba(255,255,255,.7)}
+  th,td{padding:10px;text-align:left;font-size:13px;border:1px solid #EDE7F6}
+  th{background:rgba(91,42,134,.9);color:#fff}
+  .grade-A{background:#D4EDDA;font-weight:700;color:#155724;text-align:center}
+  .grade-B{background:#D1ECF1;font-weight:700;color:#0C5460;text-align:center}
+  .grade-C{background:#FFF3CD;font-weight:700;color:#856404;text-align:center}
+  .grade-F{background:#F8D7DA;font-weight:700;color:#721C24;text-align:center}
+  .subj-item{padding:12px;border:1px solid #EDE7F6;border-radius:12px;margin:6px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+  .subj-item:hover{background:#F3EAFD}
+  .info-banner{background:#FFF3CD;border-left:5px solid #FF8A00;padding:12px 14px;border-radius:12px;margin:10px 0;font-size:13px;color:#664D03}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;opacity:0;pointer-events:none;transition:.4s}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:100%;max-width:380px;z-index:60;padding:30px 22px;transform:translateX(100%);transition:transform .45s ease;overflow-y:auto;background:rgba(255,255,255,.95)}
+  .drawer.open{transform:translateX(0)}
+  .close{position:absolute;top:15px;right:18px;font-size:22px;cursor:pointer;border:none;background:none;color:var(--purple)}
+  .floating{position:fixed;bottom:20px;right:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:none;font-size:14px;font-weight:700;background:var(--purple);color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.3);cursor:pointer}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none;align-items:center;justify-content:center;padding:15px}
+  .modal.show{display:flex}
+  .modal-box{width:100%;max-width:520px;border-radius:20px;padding:22px;max-height:88vh;overflow-y:auto;background:rgba(255,255,255,.97)}
+  .hidden{display:none !important}
+  .footer-note{text-align:center;color:#fff;padding:14px;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+  .thumb-preview{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid rgba(91,42,134,.2);flex-shrink:0}
+  .modal-preview-box{width:100%;height:150px;border-radius:12px;overflow:hidden;background:#f3eafd;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .modal-preview-box img,.modal-preview-box video{width:100%;height:100%;object-fit:cover}
+  .rc-card,.receipt-sheet{border:2px solid var(--purple);border-radius:18px;padding:22px;max-width:800px;margin:auto;color:#222;background:#fff}
+  .rc-head{display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--gold);padding-bottom:14px}
+  .rc-logo{width:64px;height:64px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;flex-shrink:0}
+  .rc-school{font-size:26px;font-weight:700;color:var(--purple);letter-spacing:2px}
+  .rc-sub{font-size:12px;color:#777}
+  .rc-doc{margin-top:6px;display:inline-block;background:var(--gold);color:#333;font-weight:700;font-size:13px;padding:4px 12px;border-radius:20px}
+  .rc-info{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .rc-info>div{flex:1;min-width:110px;background:#F9F5FF;border:1px solid #EDE7F6;border-radius:12px;padding:10px}
+  .rc-info small{display:block;color:#888;font-size:11px}
+  .rc-info b{color:var(--purple);font-size:14px}
+  .rc-table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+  .rc-table th{background:var(--purple);color:#fff;padding:9px 8px;text-align:left}
+  .rc-table td{padding:9px 8px;border-bottom:1px solid #EDE7F6}
+  .rc-table tfoot td{font-weight:700;background:#F3EAFD;border-top:2px solid var(--purple)}
+  .rc-comments{margin-top:14px;background:#F9F5FF;border:1px solid #EDE7F6;border-radius:12px;padding:12px}
+  .rc-comments small{color:#888;font-size:11px}
+  .rc-comments p{margin:4px 0 0;min-height:20px}
+  .rc-sign{display:flex;gap:30px;margin-top:26px}
+  .rc-sign>div{flex:1;text-align:center}
+  .rc-sign span{display:block;border-top:2px solid #333;margin-bottom:6px}
+  .rc-foot{margin-top:16px;text-align:center;color:#999;font-size:11px}
+  .receipt-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EDE7F6;font-size:14px}
+  .receipt-row.total{font-weight:700;color:var(--purple);border-top:2px solid var(--purple);border-bottom:none;margin-top:6px;padding-top:10px}
+  @media print{
+    body *{visibility:hidden}
+    body.printing-receipt #receiptModal, body.printing-receipt #receiptModal *{visibility:visible}
+    body.printing-receipt #receiptModal{position:fixed;inset:0;background:#fff;display:block;padding:0}
+    body.printing-receipt .modal-box{max-width:100%;box-shadow:none;border:none;background:#fff}
+    body:not(.printing-receipt) .wrap, body:not(.printing-receipt) .wrap *{visibility:visible}
+    header,nav,.tabs,.floating,.no-print{display:none !important}
+    body{background:#fff}
+    .glass,.rc-card{box-shadow:none;background:#fff}
+  }
+  @media (max-width:600px){ .gallery-item{min-width:100%} header h1{font-size:1.5rem} }
+</style>
+</head>
+<body>
+<header><h1>🏫 MY SCHOOL</h1><p>Teacher Portal - Creche to JHS 3</p></header>
+<nav>
+  <a href="index_2.html" id="nav-home">Home</a>
+  <a href="about_2.html">About Us</a>
+  <a href="courses_2.html">Courses</a>
+  <a href="teachers_2.html">Teachers</a>
+  <a onclick="switchPublicView('gallery')" id="nav-gallery">Gallery</a>
+  <a href="contact_2.html">Contact</a>
+  <a onclick="switchPublicView('portal')" id="nav-portal" class="active">Staff Portal</a>
+</nav>
+
+<div class="wrap">
+  <div class="glass hidden" id="publicGalleryBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2>School Gallery & Highlights</h2>
+        <p style="color:var(--muted);">Videos and photos posted by School Administration.</p>
+      </div>
+      <button class="small-btn" style="background:var(--purple);" onclick="switchPublicView('portal')">Back to Portal</button>
+    </div>
+    <div class="gallery" id="fullGalleryGrid" style="margin-top:16px;"></div>
+  </div>
+
+  <div class="glass" id="welcomeBox">
+    <h2>Welcome to My School Portal</h2>
+    <p>Please login to see your dashboard.</p>
+    <button class="btn" onclick="openLogin()">Login with Email</button>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px;">If you do not have a login, ask the Admin or Headmaster to create one for you.</p>
+    <h3 style="margin-top:22px;">Our School - Featured Videos & Photos</h3>
+    <div class="gallery" id="homeGalleryGrid" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="glass hidden" id="dashboard">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2 id="dashTitle">Dashboard</h2>
+        <p id="welcomeEmail" style="color:var(--muted);"></p>
+        <span class="badge" id="roleBadge">ADMIN</span>
+        <span class="badge" id="classBadge" style="background:#EDE7F6;">No Class</span>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button onclick="pullFromCloud()" style="background:#5B2A86;color:#fff;border:none;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:700;">Sync Down</button>
+        <button onclick="pushToCloud()" style="background:#00A651;color:#fff;border:none;padding:10px 14px;border-radius:20px;cursor:pointer;font-weight:700;">Sync Up</button>
+        <button onclick="openLogout()" style="background:#D32F2F;color:#fff;border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:700;">Logout</button>
+      </div>
+    </div>
+
+    <div class="overall" id="overallBox">
+      <h3 style="text-align:center;" id="overallTitle">MY SCHOOL - OVERALL</h3>
+      <div id="overallAdmin">
+        <div class="stats">
+          <div class="stat"><small>Total Teachers</small><h2 id="oTeachers">0</h2></div>
+          <div class="stat"><small>Total Students</small><h2 id="oStudents">0</h2></div>
+          <div class="stat"><small>Fees Collected</small><h2 id="oPaid" style="color:#00A651;">GH0</h2></div>
+        </div>
+        <div class="total-box" style="background:#fff;">Total Fees Expected: <span id="oExpected">GH0</span> &nbsp;|&nbsp; Reports: <span id="oReports">0</span></div>
+      </div>
+      <div id="overallFinance" class="hidden">
+        <div class="stats">
+          <div class="stat"><small>Total Students</small><h2 id="fStudents">0</h2></div>
+          <div class="stat"><small>Fees Collected</small><h2 id="fPaid" style="color:#00A651;">GH0</h2></div>
+        </div>
+        <div class="total-box" style="background:#fff;">Total Fees Expected: <span id="fExpected">GH0</span></div>
+      </div>
+      <div id="overallTeacher" class="hidden">
+        <div class="stats">
+          <div class="stat"><small id="tStatLabel1">Students in My Class</small><h2 id="tStudents">0</h2></div>
+          <div class="stat"><small id="tStatLabel2">Class Marks Recorded</small><h2 id="tReports">0</h2></div>
+        </div>
+      </div>
+      <div id="overallHeadmaster" class="hidden">
+        <div class="stats">
+          <div class="stat"><small>Total Students</small><h2 id="hStudents">0</h2></div>
+          <div class="stat"><small>Total Teachers</small><h2 id="hTeachers">0</h2></div>
+          <div class="stat"><small>Total Fees</small><h2 id="hTotalFees">GH0</h2></div>
+          <div class="stat"><small>Fees Collected</small><h2 id="hPaid" style="color:#00A651;">GH0</h2></div>
+        </div>
+        <div class="stats" style="margin-top:0;">
+          <div class="stat"><small>Present Today</small><h2 id="hPresent" style="color:#00A651;">0</h2></div>
+          <div class="stat"><small>Absent Today</small><h2 id="hAbsent" style="color:#D32F2F;">0</h2></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass hidden" id="noticesBox" style="padding:16px;margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Fee Change Notices <span class="badge" id="noticeBadge">0 new</span></h3>
+        <button class="small-btn" style="background:var(--purple);" onclick="markNoticesRead()">Mark all as read</button>
+      </div>
+      <div id="noticesList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="tabs no-print" style="margin-top:16px;">
+      <button id="btn-teachers" onclick="showTab('teachers')">Teachers</button>
+      <button id="btn-headmasters" onclick="showTab('headmasters')">Headmasters</button>
+      <button id="btn-financePersons" onclick="showTab('financePersons')">Finance Persons</button>
+      <button id="btn-classFees" onclick="showTab('classFees')">Class Fees</button>
+      <button id="btn-media" onclick="showTab('media')">Media & Videos</button>
+      <button id="btn-admit" onclick="showTab('admit')">Admit Student</button>
+      <button id="btn-students" onclick="showTab('students')">Students</button>
+      <button id="btn-attendance" onclick="showTab('attendance')">Attendance</button>
+      <button id="btn-finance" onclick="showTab('finance')">Finance</button>
+      <button id="btn-report" onclick="showTab('report')">Reports</button>
+      <button id="btn-mySubjects" onclick="showTab('mySubjects')">My Subjects</button>
+    </div>
+
+    <!-- TEACHERS -->
+    <div id="tab-teachers" class="hidden">
+      <div class="add-box">
+        <h3 id="teacherFormTitle">Add Teacher - Give Class - Add Subjects</h3>
+        <input type="hidden" id="editTeacherId">
+        <label for="tName">Teacher Name *</label><input id="tName" type="text" placeholder="e.g. Madam Ama">
+        <label for="tEmail">Teacher Email *</label><input id="tEmail" type="email" placeholder="e.g. ama@myschool.edu.gh">
+        <label for="tPass">Password *</label><input id="tPass" type="text" placeholder="Choose a password">
+        <label for="tClass">Give this teacher a class</label>
+        <select id="tClass"><option value="">No Class (Subject Teacher Only)</option></select>
+        <label>Subjects they teach</label>
+        <div class="chip-box" id="teacherSubjectChips"></div>
+        <p style="font-size:12px;color:var(--muted);">Selected: <span id="selectedTeacherSubjects" style="font-weight:700;color:var(--purple);">None yet</span></p>
+        <label for="tSubjectExtra">Or type other subjects</label>
+        <input id="tSubjectExtra" type="text" placeholder="e.g. Twi, French - comma separated">
+        <button class="btn purple" id="saveTeacherBtn" onclick="saveTeacher()">Add Teacher</button>
+        <button class="btn hidden" id="cancelTeacherEditBtn" style="background:#eee;color:#333;" onclick="resetTeacherForm()">Cancel Edit</button>
+      </div>
+      <h3 style="margin-top:18px;">All Teachers - Class and Subjects</h3>
+      <div id="teacherList"></div>
+    </div>
+
+    <!-- HEADMASTERS -->
+    <div id="tab-headmasters" class="hidden">
+      <div class="add-box-head">
+        <h3 id="headmasterFormTitle">Add Headmaster</h3>
+        <input type="hidden" id="editHeadmasterId">
+        <label for="hName">Headmaster Name *</label><input id="hName" type="text" placeholder="e.g. Mr. Headmaster Kwame">
+        <label for="hEmail">Headmaster Email *</label><input id="hEmail" type="email" placeholder="e.g. headmaster@myschool.edu.gh">
+        <label for="hPass">Password *</label><input id="hPass" type="text" placeholder="Choose a password">
+        <label for="hPhone">Phone</label><input id="hPhone" type="text" placeholder="e.g. 026 595 1961">
+        <button class="btn gold" id="saveHeadmasterBtn" onclick="saveHeadmaster()">Add Headmaster</button>
+        <button class="btn hidden" id="cancelHeadmasterEditBtn" style="background:#eee;color:#333;" onclick="resetHeadmasterForm()">Cancel Edit</button>
+      </div>
+      <h3 style="margin-top:18px;">All Headmasters</h3>
+      <div id="headmasterList"></div>
+    </div>
+
+    <!-- FINANCE PERSONS -->
+    <div id="tab-financePersons" class="hidden">
+      <div class="add-box-finance">
+        <h3 id="financePersonFormTitle">Add Finance Person</h3>
+        <input type="hidden" id="editFinancePersonId">
+        <label for="fName">Name *</label><input id="fName" type="text" placeholder="e.g. Mr. Finance Mensah">
+        <label for="fEmail">Email *</label><input id="fEmail" type="email" placeholder="e.g. finance@myschool.edu.gh">
+        <label for="fPass">Password *</label><input id="fPass" type="text" placeholder="Choose a password">
+        <label for="fPhone">Phone</label><input id="fPhone" type="text" placeholder="e.g. 055 000 0000">
+        <button class="btn green" id="saveFinancePersonBtn" onclick="saveFinancePerson()">Add Finance Person</button>
+        <button class="btn hidden" id="cancelFinancePersonEditBtn" style="background:#eee;color:#333;" onclick="resetFinancePersonForm()">Cancel Edit</button>
+      </div>
+      <h3 style="margin-top:18px;">All Finance Persons</h3>
+      <div id="financePersonList"></div>
+    </div>
+
+    <div id="tab-classFees" class="hidden">
+      <h3>Set Fees - Creche to JHS 3</h3>
+      <div class="row" id="classFeesList" style="margin-top:12px;"></div>
+      <button class="btn green no-print" id="saveClassFeesBtn" onclick="saveClassFees()">Save All Class Fees</button>
+      <div class="total-box" id="classFeesSummary">-</div>
+      <div class="card"><div><b>Update old students to the new class fees?</b></div>
+        <button class="small-btn" style="background:#FF8A00;" onclick="updateAllStudentsFees()">Update Old Students Too</button></div>
+
+      <div class="glass" style="margin-top:20px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">📜 School & Class Fee Change History</h3>
+          <button class="small-btn red no-print" onclick="clearFeeHistory()">Clear Log</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Automatically records every change made to class fees along with the exact date and time.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date & Time Changed</th>
+                <th>Class</th>
+                <th>Old Fee (GH)</th>
+                <th>New Fee (GH)</th>
+                <th>Difference</th>
+                <th>Changed By</th>
+              </tr>
+            </thead>
+            <tbody id="feeHistoryTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-media" class="hidden">
+      <div class="add-box">
+        <h3>Add New Video or Picture to Home Page & Gallery</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">New posts are added alongside existing pictures and videos—nothing gets replaced.</p>
+        <label for="mTitle">Title / Caption *</label>
+        <input id="mTitle" type="text" placeholder="e.g. Cultural Day Celebration 2026">
+        <div class="row">
+          <div>
+            <label for="mType">Media Type</label>
+            <select id="mType">
+              <option value="video">Video (Upload MP4/WebM or Video URL)</option>
+              <option value="image">Photo / Image</option>
+            </select>
+          </div>
+          <div>
+            <label for="mPlacement">Where to Post</label>
+            <select id="mPlacement">
+              <option value="both">Both Home Page & Gallery</option>
+              <option value="home">Home Page Only</option>
+              <option value="gallery">Gallery Only</option>
+            </select>
+          </div>
+        </div>
+        <label for="mFile">Upload File from Device (Video or Image)</label>
+        <input id="mFile" type="file" accept="video/*,image/*">
+        <label for="mUrl">Or Paste Video / Image Link (YouTube or Direct URL)</label>
+        <input id="mUrl" type="text" placeholder="e.g. https://www.youtube.com/watch?v=... or https://.../video.mp4">
+        <button class="btn purple" onclick="publishMedia()">Add Media to Page</button>
+      </div>
+      <h3 style="margin-top:18px;">Published Home Page & Gallery Media</h3>
+      <div id="adminMediaList"></div>
+    </div>
+
+    <div id="tab-admit" class="hidden">
+      <h3>New Student Admission Form</h3>
+      <div class="row">
+        <div><label for="aName">Student Full Name *</label><input id="aName" type="text" placeholder="e.g. ATIEMO KWADJO"></div>
+        <div><label for="aDob">Date of Birth</label><input id="aDob" type="date"></div>
+      </div>
+      <div class="row">
+        <div><label for="aGender">Gender</label><select id="aGender"><option>Male</option><option>Female</option></select></div>
+        <div><label for="aAge">Age</label><input id="aAge" type="number" placeholder="e.g. 7"></div>
+      </div>
+      <label for="aClass">Class they are going to *</label>
+      <select id="aClass" onchange="onAdmitClassChange()" style="background:#FFF8E1;border:2px solid #FFD93D;font-weight:700;"></select>
+      <p style="font-size:12px;color:var(--muted);">Fee for this class: <b id="admitFeeLabel" style="color:var(--purple);">GH0</b></p>
+      <div class="row">
+        <div><label for="aGuardian">Guardian / Parent Full Name *</label><input id="aGuardian" type="text" placeholder="e.g. Mr. Atiemo Mensah"></div>
+        <div><label for="aPhone">Parent Phone *</label><input id="aPhone" type="tel" placeholder="055 000 0000"></div>
+      </div>
+      <div class="row">
+        <div><label for="aOccupation">Parent / Guardian Occupation</label><input id="aOccupation" type="text" placeholder="e.g. Trader, Teacher"></div>
+        <div><label for="aAddress">Home Address</label><input id="aAddress" type="text" placeholder="e.g. Accra, Madina"></div>
+      </div>
+      <div class="row">
+        <div><label for="aPrevSchool">Previous School (if any)</label><input id="aPrevSchool" type="text"></div>
+        <div><label for="aPrevClass">Previous Class</label><input id="aPrevClass" type="text" placeholder="e.g. KG 2"></div>
+      </div>
+      <div class="row">
+        <div><label for="aMedical">Medical / Health Note (Optional)</label><input id="aMedical" type="text" placeholder="e.g. Asthma, Allergies, None"></div>
+        <div><label for="aEmergency">Emergency Contact</label><input id="aEmergency" type="text" placeholder="e.g. 055 111 2222 - Auntie Ama"></div>
+      </div>
+      <div class="row">
+        <div><label for="aFees">Total Fees (GH) - auto from class, you can edit</label><input id="aFees" type="number" value="0"></div>
+        <div><label for="aPaid">Amount Paid on Admission (GH)</label><input id="aPaid" type="number" value="0"></div>
+      </div>
+      <div class="row">
+        <div><label for="aAdmDate">Admission Date</label><input id="aAdmDate" type="date"></div>
+        <div><label for="aAdmNo">Admission Number (Optional)</label><input id="aAdmNo" type="text" placeholder="e.g. MS-001"></div>
+      </div>
+      <label for="aNote">Headmaster's Note</label>
+      <input id="aNote" type="text" placeholder="e.g. Admitted by Headmaster - Good student">
+      <button class="btn gold" onclick="admitStudent()">Admit Student - Save to School</button>
+      <h3 style="margin-top:18px;">Recently Admitted Students</h3>
+      <div id="admittedList"></div>
+    </div>
+
+    <div id="tab-students" class="hidden">
+      <h3>Quick Add Student</h3>
+      <label for="sName">Student Full Name</label><input id="sName" type="text" placeholder="e.g. ATIEMO KWADJO">
+      <label for="sClass">Class</label>
+      <select id="sClass" onchange="onClassChange()"></select>
+      <div class="row">
+        <div><label for="sGuardian">Guardian Name</label><input id="sGuardian" type="text" placeholder="Parent name"></div>
+        <div><label for="sPhone">Parent Phone</label><input id="sPhone" type="tel" placeholder="055 000 0000"></div>
+      </div>
+      <div class="row" id="studentFeesRow">
+        <div><label for="sFees">Total Fees (GH) - auto</label><input id="sFees" type="number" value="0"></div>
+        <div><label for="sPaid">Amount Paid (GH)</label><input id="sPaid" type="number" value="0"></div>
+      </div>
+      <button class="btn green" onclick="addStudent()">Add Student</button>
+
+      <h3 style="margin-top:18px;">Student List (<span id="studentCount">0</span>)</h3>
+      <div class="row">
+        <div><input id="studentSearch" type="text" placeholder="Search student or guardian..." oninput="renderStudents()"></div>
+        <div>
+          <select id="studentClassFilter" onchange="renderStudents()">
+            <option value="ALL">All Classes</option>
+          </select>
+        </div>
+      </div>
+      <div id="studentList"></div>
+    </div>
+
+    <div id="tab-attendance" class="hidden">
+      <div id="attendanceMarkSection">
+        <h3>Mark Attendance - Today</h3>
+        <div id="attendanceList"></div>
+        <p id="attMsg" style="color:#1E7B45;margin-top:10px;font-size:13px;">Marks save automatically when you tap Present or Absent.</p>
+      </div>
+      <div id="headmasterAttendanceSummary" class="hidden">
+        <h3>Present and Absent by Class - Today</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Class</th><th>Total Students</th><th>Present</th><th>Absent</th></tr></thead>
+          <tbody id="attendanceSummaryTable"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div id="tab-finance" class="hidden">
+      <div id="financeForm">
+        <h3>Add School Fees Paid</h3>
+        <label for="finStudent">Select Student</label>
+        <select id="finStudent"></select>
+        <div class="row">
+          <div><label for="finAddAmount">Payment Amount (GH)</label><input id="finAddAmount" type="number" placeholder="e.g. 200"></div>
+          <div><label for="finDate">Payment Date</label><input id="finDate" type="date"></div>
+        </div>
+        <label for="finNote">Receipt / Note</label>
+        <input id="finNote" type="text" placeholder="e.g. Cash, MoMo">
+        <button class="btn green" onclick="addPayment()">Add Payment</button>
+      </div>
+      <div class="total-box" id="finSummary">-</div>
+      <h3 style="margin-top:18px;">Fees and Balance Table</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Student</th><th>Class</th><th>Guardian</th><th>Total Fees</th><th>Paid</th><th>Balance</th><th>Status</th><th class="no-print">Action</th></tr></thead>
+        <tbody id="financeTable"></tbody>
+      </table></div>
+      <div class="row no-print" style="margin-top:12px;"><button class="btn dark" onclick="window.print()">Print / Save as PDF</button></div>
+      <h3 style="margin-top:16px;">Payment History</h3>
+      <div id="paymentHistory"></div>
+    </div>
+
+    <div id="tab-report" class="hidden">
+      <div class="no-print">
+        <div id="subjectTeacherBanner" class="info-banner hidden">
+          <b>Subject Teacher Mode:</b> You can only enter marks for the subjects you teach. Your marks automatically sync to the Assigned Class Teacher, Headmaster, and Admin dashboards where report cards are compiled and printed.
+        </div>
+        <div id="classTeacherBanner" class="info-banner hidden" style="background:#E8F5E9;border-color:#00A651;color:#1B5E20;">
+          <b>Class Teacher Dashboard:</b> All marks entered by subject teachers for your class appear below automatically. You can continue adding subjects, edit comments, and print full report cards.
+        </div>
+
+        <h3>Add Student Marks</h3>
+        <div class="row">
+          <div>
+            <label for="rClassFilter">Filter by Class</label>
+            <select id="rClassFilter" onchange="populateReportStudents()"></select>
+          </div>
+          <div>
+            <label for="rStudent">Select Student</label>
+            <select id="rStudent"></select>
+          </div>
+        </div>
+        <label for="rTerm">Term</label>
+        <select id="rTerm" onchange="renderReports()"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+        <label for="rSubject">Subject</label>
+        <input id="rSubject" type="text" readonly placeholder="Click here to choose a subject" onclick="openSubjectPopup()" style="background:#FFF8E1;border:2px solid #FFD93D;cursor:pointer;font-weight:700;">
+        <div class="chip-box" id="quickSubjects"></div>
+        <div class="row">
+          <div><label for="rMid">Mid-Term /30</label><input id="rMid" type="number" min="0" max="30" placeholder="e.g. 25" oninput="calcTotal()"></div>
+          <div><label for="rEnd">End of Term /70</label><input id="rEnd" type="number" min="0" max="70" placeholder="e.g. 58" oninput="calcTotal()"></div>
+        </div>
+        <div class="total-box" id="calcBox">Total: 0 / 100 | Percentage: 0% | Grade: F</div>
+        <label for="rTeacherComment">Teacher's Comment</label>
+        <input id="rTeacherComment" type="text" placeholder="e.g. Excellent work">
+        <div id="headCommentGroup">
+          <label for="rHeadComment">Headmaster's Comment</label>
+          <input id="rHeadComment" type="text" placeholder="e.g. Good performance - Promoted">
+        </div>
+        <button class="btn orange" onclick="addReport()">Save Mark (Syncs to Class Teacher & Admin)</button>
+      </div>
+
+      <div class="glass" id="reportCardSection" style="margin-top:18px;">
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <h3 style="margin:0;">Report Card</h3>
+          <select id="rcStudent" onchange="renderReportCard()" style="flex:1;min-width:200px;"></select>
+          <select id="rcTerm" onchange="renderReportCard()" style="width:130px;"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+          <button class="btn dark" id="printRcBtnTop" style="width:auto;padding:12px 18px;margin-top:0;" onclick="printReportCard()">Print Report Card</button>
+        </div>
+        <div id="reportCardView" style="margin-top:14px;"></div>
+      </div>
+
+      <h3 style="margin-top:18px;">Saved Marks & Reports - Live Synced Table</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Student</th><th>Class</th><th>Term</th><th>Subject</th><th>Mid /30</th><th>End /70</th><th>Total /100</th><th>Grade</th><th>Teacher's Comment</th><th>Headmaster's Comment</th><th>Entered By</th><th class="no-print">Action</th></tr></thead>
+        <tbody id="reportTable"></tbody>
+      </table></div>
+      <div class="total-box" id="classAverage">Class Average: -</div>
+      <div class="row no-print" id="reportBottomActions" style="margin-top:12px;">
+        <button class="btn dark" id="printRcBtnBottom" onclick="printReportCard()">Print Report Card</button>
+        <button class="btn red" id="clearReportsBtn" onclick="clearReports()">Clear Reports</button>
+      </div>
+    </div>
+
+    <div id="tab-mySubjects" class="hidden">
+      <h3>My Subjects - What I Teach</h3>
+      <div class="card" style="display:block;">
+        <label>Tick the subjects you teach</label>
+        <div class="chip-box" id="mySubjectChips"></div>
+        <label for="myNewSubject">Or type a new subject</label>
+        <input id="myNewSubject" type="text" placeholder="e.g. Twi">
+        <button class="btn purple" onclick="saveMySubjects()">Save My Subjects</button>
+      </div>
+      <h3>Your Subjects Now</h3>
+      <div id="mySubjectsList"></div>
+      <h3 style="margin-top:16px;">All Subjects in School</h3>
+      <div id="allSubjectsList"></div>
+    </div>
+  </div>
+</div>
+
+<p class="footer-note">© 2026 My School · Accra, Ghana</p>
+
+<!-- PRINTABLE STUDENT FEE RECEIPT MODAL -->
+<div class="modal" id="receiptModal">
+  <div class="modal-box">
+    <div id="receiptContent"></div>
+    <div class="no-print" style="margin-top:14px;">
+      <button class="btn dark" onclick="printFeeReceipt()">Print Official Receipt</button>
+      <button class="btn" style="background:#eee;color:#333;" onclick="closeReceiptModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MEDIA MODAL -->
+<div class="modal" id="mediaEditModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>Edit Posted Media</h3>
+      <button class="close" style="position:static;" onclick="closeMediaEditModal()">X</button>
+    </div>
+    <input type="hidden" id="editMediaId">
+
+    <label for="editMediaTitle">Title / Caption *</label>
+    <input id="editMediaTitle" type="text" placeholder="Update title or caption">
+
+    <div class="row">
+      <div>
+        <label for="editMediaType">Media Type</label>
+        <select id="editMediaType">
+          <option value="image">Photo / Image</option>
+          <option value="video">Video</option>
+        </select>
+      </div>
+      <div>
+        <label for="editMediaPlacement">Where to Post</label>
+        <select id="editMediaPlacement">
+          <option value="both">Both Home Page & Gallery</option>
+          <option value="home">Home Page Only</option>
+          <option value="gallery">Gallery Only</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="change-pic-box">
+      <label style="margin-bottom:6px;">🖼️ Change Picture / Video</label>
+      <div class="modal-preview-box" id="editMediaCurrentPreview"></div>
+
+      <label for="editMediaFile">Choose New Picture or Video File</label>
+      <input id="editMediaFile" type="file" accept="video/*,image/*" onchange="previewReplacementFile()">
+
+      <label for="editMediaUrl">Or Paste New Picture / Video Link</label>
+      <input id="editMediaUrl" type="text" placeholder="Paste new image or video link" oninput="previewReplacementUrl()">
+
+      <button type="button" class="small-btn" style="background:#5E5573;margin-top:4px;" onclick="resetReplacementMedia()">Keep Current Picture / Video</button>
+    </div>
+
+    <button class="btn green" onclick="saveMediaEdit()">Save Changes</button>
+    <button class="btn" style="background:#eee;color:#333;" onclick="closeMediaEditModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- SUBJECT PICKER -->
+<div class="modal" id="subjectModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>Choose Subject</h3>
+      <button class="close" style="position:static;" onclick="closeSubjectPopup()">X</button>
+    </div>
+    <input id="subjectSearch" type="text" placeholder="Search subject..." oninput="renderSubjectPopup()">
+    <div id="subjectPopupList"></div>
+    <div id="customSubjectPopupBox">
+      <label style="margin-top:12px;">Or type a new subject</label>
+      <input id="subjectCustom" type="text" placeholder="e.g. Twi">
+      <button class="btn green" onclick="chooseCustomSubject()">Use This Subject</button>
+    </div>
+  </div>
+</div>
+
+<button class="floating no-print" onclick="openLogin()">Login</button>
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<div class="drawer" id="loginDrawer">
+  <button class="close" onclick="closeAll()">X</button>
+  <h2>Login with Email</h2>
+  <p style="color:var(--muted);font-size:14px;">Enter your email and password given by the Admin.</p>
+  <br>
+  <label for="loginEmail">Email</label><input id="loginEmail" type="email" placeholder="Enter your email">
+  <label for="loginPass">Password</label><input id="loginPass" type="password" placeholder="Enter your password">
+  <button class="btn" onclick="doLogin()">Login</button>
+  <p id="loginError" style="color:#D32F2F;margin-top:10px;"></p>
+</div>
+
+<div class="drawer" id="logoutDrawer">
+  <button class="close" onclick="closeAll()">X</button>
+  <h2>Logout?</h2>
+  <p style="color:var(--muted);">Enter your own password to confirm.</p>
+  <br>
+  <label for="logoutPass">Your password</label><input id="logoutPass" type="password" placeholder="Your password">
+  <button class="btn red" onclick="doLogout()">Confirm Logout</button>
+  <button class="btn" style="background:#eee;color:#333;" onclick="closeAll()">Cancel</button>
+  <p id="logoutError" style="color:#D32F2F;margin-top:10px;"></p>
+</div>
+
+<script>
+const CLOUD_SYNC_URL = localStorage.getItem("ms_cloudUrl") || "";
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const LOGINS = {
+  admin:           { email: "admin@myschool.edu.gh",      pass: "MySchool-Admin-2026",   role: "admin",      name: "School Admin",         assignedClass: "" },
+  headmaster:      { email: "headmaster@myschool.edu.gh", pass: "MySchool-Head-2026",    role: "headmaster", name: "Mr. Headmaster",       assignedClass: "" },
+  finance:         { email: "finance@myschool.edu.gh",    pass: "MySchool-Finance-2026", role: "finance",    name: "Finance Officer",      assignedClass: "" },
+  teacherWithClass:{ email: "teacher@myschool.edu.gh",   pass: "MySchool-Teach-2026",   role: "teacher",    name: "Mr. Mensah (Class 4)", assignedClass: "Class 4", subjects: ["Mathematics","English Language","Integrated Science","Social Studies"] },
+  teacherNoClass:  { email: "ama@myschool.edu.gh",        pass: "MySchool-Ama-2026",     role: "teacher",    name: "Madam Ama",            assignedClass: "",        subjects: ["Mathematics","ICT / Computing"] }
+};
+
+const ALL_CLASSES = ["Creche","Nursery 1","Nursery 2","KG 1","KG 2","Class 1","Class 2","Class 3","Class 4","Class 5","Class 6","JHS 1","JHS 2","JHS 3"];
+let ALL_SUBJECTS = JSON.parse(localStorage.getItem("ms_subjects")) || [
+  "English Language","Mathematics","Integrated Science","Social Studies",
+  "Religious & Moral Education (RME)","ICT / Computing","Creative Arts",
+  "Ghanaian Language","French","Career Technology"
+];
+
+let teachers = JSON.parse(localStorage.getItem("ms_teachers")) || [
+  { id: "t1", name: "Mr. Mensah", email: "teacher@myschool.edu.gh", pass: "MySchool-Teach-2026", assignedClass: "Class 4", subjects: ["Mathematics","English Language","Integrated Science","Social Studies"] },
+  { id: "t2", name: "Madam Ama",  email: "ama@myschool.edu.gh",     pass: "MySchool-Ama-2026",   assignedClass: "",        subjects: ["Mathematics","ICT / Computing"] }
+];
+let headmasters = JSON.parse(localStorage.getItem("ms_headmasters")) || [
+  { id: "h1", name: "Mr. Headmaster Kwame", email: "headmaster@myschool.edu.gh", pass: "MySchool-Head-2026", phone: "026 595 1961" }
+];
+let financePersons = JSON.parse(localStorage.getItem("ms_financePersons")) || [
+  { id: "f1", name: "Mr. Finance Mensah", email: "finance@myschool.edu.gh", pass: "MySchool-Finance-2026", phone: "055 000 0000" }
+];
+let classFees = JSON.parse(localStorage.getItem("ms_classFees")) || {
+  "Creche": 450, "Nursery 1": 500, "Nursery 2": 500, "KG 1": 550, "KG 2": 550,
+  "Class 1": 650, "Class 2": 650, "Class 3": 700, "Class 4": 750, "Class 5": 800, "Class 6": 850,
+  "JHS 1": 950, "JHS 2": 1000, "JHS 3": 1100
+};
+let feeHistory = JSON.parse(localStorage.getItem("ms_feeHistory")) || [];
+let feeNotices = JSON.parse(localStorage.getItem("ms_feeNotices")) || [];
+
+let students = JSON.parse(localStorage.getItem("ms_students")) || [
+  { id: "s1", name: "ATIEMO KWADJO", cls: "Class 4", guardian: "Mr. Atiemo", phone: "055 123 4567", fees: 750, paid: 500, admDate: "2026-09-02" },
+  { id: "s2", name: "ABENA MENSAH", cls: "Class 4", guardian: "Mrs. Mensah", phone: "024 987 6543", fees: 750, paid: 750, admDate: "2026-09-02" },
+  { id: "s3", name: "KOFI BOATENG", cls: "JHS 1", guardian: "Mr. Boateng", phone: "020 555 8899", fees: 950, paid: 400, admDate: "2026-09-05" }
+];
+
+let attendance = JSON.parse(localStorage.getItem("ms_attendance")) || {};
+let payments = JSON.parse(localStorage.getItem("ms_payments")) || [];
+let reports = JSON.parse(localStorage.getItem("ms_reports")) || [
+  { id: "r1", studentId: "s1", studentName: "ATIEMO KWADJO", cls: "Class 4", term: "Term 1", subject: "ICT / Computing", mid: 26, end: 60, total: 86, grade: "A", teacherComment: "Very sharp in practicals", headComment: "Keep it up", enteredBy: "Madam Ama (Subject Teacher)" }
+];
+
+let mediaPosts = JSON.parse(localStorage.getItem("ms_mediaPosts")) || [
+  { id: "m1", type: "image", title: "Pupils at My School", placement: "both", url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80", date: "2026-09-10" },
+  { id: "m2", type: "image", title: "Classroom Learning", placement: "both", url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80", date: "2026-09-12" },
+  { id: "m3", type: "image", title: "Pupils and Teachers", placement: "both", url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80", date: "2026-09-15" }
+];
+
+let currentUser = JSON.parse(sessionStorage.getItem("ms_currentUser")) || null;
+let selectedNewTeacherSubjects = [];
+let pendingReplacementData = null;
+
+function saveAll() {
+  try {
+    localStorage.setItem("ms_subjects", JSON.stringify(ALL_SUBJECTS));
+    localStorage.setItem("ms_teachers", JSON.stringify(teachers));
+    localStorage.setItem("ms_headmasters", JSON.stringify(headmasters));
+    localStorage.setItem("ms_financePersons", JSON.stringify(financePersons));
+    localStorage.setItem("ms_classFees", JSON.stringify(classFees));
+    localStorage.setItem("ms_feeHistory", JSON.stringify(feeHistory));
+    localStorage.setItem("ms_feeNotices", JSON.stringify(feeNotices));
+    localStorage.setItem("ms_students", JSON.stringify(students));
+    localStorage.setItem("ms_attendance", JSON.stringify(attendance));
+    localStorage.setItem("ms_payments", JSON.stringify(payments));
+    localStorage.setItem("ms_reports", JSON.stringify(reports));
+    localStorage.setItem("ms_mediaPosts", JSON.stringify(mediaPosts));
+    return true;
+  } catch (err) {
+    alert("Storage limit reached in this browser. Use external links for large videos or remove older large uploads.");
+    return false;
+  }
+}
+
+function getEndpointUrl() {
+  let url = localStorage.getItem("ms_cloudUrl") || CLOUD_SYNC_URL;
+  if (!url) {
+    const entered = prompt("Paste your Cloud Sync endpoint URL (Google Apps Script Web App or Firebase Realtime Database JSON URL):");
+    if (!entered) return "";
+    url = entered.trim();
+    localStorage.setItem("ms_cloudUrl", url);
+  }
+  return url;
+}
+
+async function pushToCloud() {
+  const url = getEndpointUrl();
+  if (!url) return;
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    ALL_SUBJECTS, teachers, headmasters, financePersons, classFees,
+    feeHistory, feeNotices, students, attendance, payments, reports, mediaPosts
+  };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("Network response was not ok");
+    alert("School data synced up to cloud!");
+  } catch (e) {
+    alert("Could not push to cloud. Check your endpoint URL and deployment permissions.");
+  }
+}
+
+async function pullFromCloud() {
+  const url = getEndpointUrl();
+  if (!url) return;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Network response was not ok");
+    const data = await res.json();
+    if (!data || !Array.isArray(data.students)) {
+      return alert("Cloud endpoint returned no valid school dataset yet.");
+    }
+    if (data.ALL_SUBJECTS) ALL_SUBJECTS = data.ALL_SUBJECTS;
+    if (data.teachers) teachers = data.teachers;
+    if (data.headmasters) headmasters = data.headmasters;
+    if (data.financePersons) financePersons = data.financePersons;
+    if (data.classFees) classFees = data.classFees;
+    if (data.feeHistory) feeHistory = data.feeHistory;
+    if (data.feeNotices) feeNotices = data.feeNotices;
+    if (data.students) students = data.students;
+    if (data.attendance) attendance = data.attendance;
+    if (data.payments) payments = data.payments;
+    if (data.reports) reports = data.reports;
+    if (data.mediaPosts) mediaPosts = data.mediaPosts;
+
+    saveAll();
+    renderPublicMedia();
+    if (currentUser) loadDashboard();
+    alert("Latest school data pulled from cloud!");
+  } catch (e) {
+    alert("Could not pull from cloud. Check your endpoint URL.");
+  }
+}
+
+function openStudentReceipt(studentId, paymentId = "") {
+  const st = students.find(s => s.id === studentId);
+  if (!st) return;
+  const pay = paymentId ? payments.find(p => p.id === paymentId) : null;
+  const totalFees = Number(st.fees || 0);
+  const totalPaid = Number(st.paid || 0);
+  const balance = Math.max(0, totalFees - totalPaid);
+  const receiptNo = pay ? `RCP-${pay.id.slice(-6).toUpperCase()}` : `STU-${st.id.slice(-6).toUpperCase()}`;
+  const dateLabel = pay ? pay.date : new Date().toLocaleDateString("en-GB");
+  const amountLabel = pay ? `GH${Number(pay.amount)}` : `GH${totalPaid} (Total Paid to Date)`;
+  const noteLabel = pay ? (pay.note || "School Fees Payment") : "Account Statement Summary";
+
+  document.getElementById("receiptContent").innerHTML = `
+    <div class="receipt-sheet">
+      <div class="rc-head">
+        <div class="rc-logo">MS</div>
+        <div>
+          <div class="rc-school">MY SCHOOL</div>
+          <div class="rc-sub">Creche to JHS 3 · Accra, Ghana · Tel: 026 595 1961</div>
+          <div class="rc-doc">OFFICIAL FEE RECEIPT · ${escapeHtml(receiptNo)}</div>
+        </div>
+      </div>
+      <div class="rc-info">
+        <div><small>STUDENT NAME</small><b>${escapeHtml(st.name)}</b></div>
+        <div><small>CLASS</small><b>${escapeHtml(st.cls)}</b></div>
+        <div><small>GUARDIAN</small><b>${escapeHtml(st.guardian || '-')}</b></div>
+        <div><small>DATE</small><b>${escapeHtml(dateLabel)}</b></div>
+      </div>
+      <div class="receipt-row"><span>Payment / Note</span><b>${escapeHtml(noteLabel)}</b></div>
+      <div class="receipt-row"><span>Amount Recorded</span><b>${escapeHtml(amountLabel)}</b></div>
+      <div class="receipt-row"><span>Total Term Fees</span><b>GH${totalFees}</b></div>
+      <div class="receipt-row"><span>Total Paid to Date</span><b style="color:#00A651;">GH${totalPaid}</b></div>
+      <div class="receipt-row total"><span>Outstanding Balance</span><span style="color:${balance > 0 ? '#D32F2F' : '#00A651'};">GH${balance}</span></div>
+      <div class="rc-sign">
+        <div><span></span><small>Accounts / Bursar Signature</small></div>
+        <div><span></span><small>School Stamp</small></div>
+      </div>
+      <div class="rc-foot">Thank you for your payment · My School Accounts Office</div>
+    </div>
+  `;
+  document.getElementById("receiptModal").classList.add("show");
+}
+
+function closeReceiptModal() {
+  document.getElementById("receiptModal").classList.remove("show");
+}
+
+function printFeeReceipt() {
+  document.body.classList.add("printing-receipt");
+  window.print();
+  setTimeout(() => document.body.classList.remove("printing-receipt"), 300);
+}
+
+window.onload = function() {
+  populateClassDropdowns();
+  renderPublicMedia();
+  if (currentUser) {
+    loadDashboard();
+  }
+};
+
+function populateClassDropdowns() {
+  const classSelects = ["tClass", "aClass", "sClass"];
+  classSelects.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const firstOpt = id === "tClass" ? '<option value="">No Class (Subject Teacher Only)</option>' : '';
+    el.innerHTML = firstOpt + ALL_CLASSES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  });
+  const filterEl = document.getElementById("studentClassFilter");
+  if (filterEl) {
+    filterEl.innerHTML = '<option value="ALL">All Classes</option>' + ALL_CLASSES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  }
+  onAdmitClassChange();
+  onClassChange();
+}
+
+function switchPublicView(view) {
+  document.getElementById("nav-gallery").classList.remove("active");
+  document.getElementById("nav-portal").classList.remove("active");
+
+  if (view === "gallery") {
+    document.getElementById("nav-gallery").classList.add("active");
+    document.getElementById("publicGalleryBox").classList.remove("hidden");
+    document.getElementById("welcomeBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+  } else {
+    document.getElementById("nav-portal").classList.add("active");
+    document.getElementById("publicGalleryBox").classList.add("hidden");
+    if (currentUser) {
+      document.getElementById("dashboard").classList.remove("hidden");
+      document.getElementById("welcomeBox").classList.add("hidden");
+    } else {
+      document.getElementById("welcomeBox").classList.remove("hidden");
+      document.getElementById("dashboard").classList.add("hidden");
+    }
+  }
+}
+
+function formatYoutubeEmbed(url) {
+  const ytMatch = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return ytMatch ? `https://www.youtube.com/embed/${ytMatch[1]}` : null;
+}
+
+function buildMediaCardHTML(item) {
+  const safeTitle = escapeHtml(item.title);
+  const safeUrl = escapeHtml(item.url);
+  let mediaTag = "";
+  if (item.type === "video") {
+    const ytEmbed = formatYoutubeEmbed(item.url);
+    if (ytEmbed) {
+      mediaTag = `<iframe src="${escapeHtml(ytEmbed)}" title="${safeTitle}" allowfullscreen></iframe>`;
+    } else {
+      mediaTag = `<video src="${safeUrl}" controls preload="metadata"></video>`;
+    }
+  } else {
+    mediaTag = `<img src="${safeUrl}" alt="${safeTitle}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80'">`;
+  }
+  return `
+    <div class="gallery-item">
+      ${mediaTag}
+      <div class="caption">
+        <span>${safeTitle}</span>
+        <span class="badge" style="font-size:10px;">${escapeHtml(String(item.type || "").toUpperCase())}</span>
+      </div>
+    </div>`;
+}
+
+function renderPublicMedia() {
+  const homeItems = mediaPosts.filter(m => m.placement === "home" || m.placement === "both");
+  const galleryItems = mediaPosts.filter(m => m.placement === "gallery" || m.placement === "both");
+
+  document.getElementById("homeGalleryGrid").innerHTML = homeItems.length
+    ? homeItems.map(buildMediaCardHTML).join("")
+    : "<p style='color:var(--muted);'>No featured media yet.</p>";
+
+  document.getElementById("fullGalleryGrid").innerHTML = galleryItems.length
+    ? galleryItems.map(buildMediaCardHTML).join("")
+    : "<p style='color:var(--muted);'>No gallery items yet.</p>";
+}
+
+function publishMedia() {
+  const title = document.getElementById("mTitle").value.trim();
+  const type = document.getElementById("mType").value;
+  const placement = document.getElementById("mPlacement").value;
+  const fileInput = document.getElementById("mFile");
+  const urlInput = document.getElementById("mUrl").value.trim();
+
+  if (!title) return alert("Please enter a title or caption for the post.");
+
+  const dateStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const candidate = {
+        id: "m" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type: file.type.startsWith("video") ? "video" : "image",
+        title,
+        placement,
+        url: e.target.result,
+        date: dateStr
+      };
+      mediaPosts.unshift(candidate);
+      if (!saveAll()) {
+        mediaPosts.shift();
+        return;
+      }
+      renderPublicMedia();
+      renderAdminMediaList();
+      document.getElementById("mTitle").value = "";
+      document.getElementById("mUrl").value = "";
+      fileInput.value = "";
+      alert("Added to existing media! Nothing was replaced.");
+    };
+    reader.readAsDataURL(file);
+  } else if (urlInput) {
+    mediaPosts.unshift({
+      id: "m" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      type,
+      title,
+      placement,
+      url: urlInput,
+      date: dateStr
+    });
+    saveAll();
+    renderPublicMedia();
+    renderAdminMediaList();
+    document.getElementById("mTitle").value = "";
+    document.getElementById("mUrl").value = "";
+    alert("Added to existing media! Nothing was replaced.");
+  } else {
+    alert("Please upload a file or paste a video/image URL.");
+  }
+}
+
+function renderPreviewBox(containerId, url, type) {
+  const box = document.getElementById(containerId);
+  if (!url) {
+    box.innerHTML = `<span style="font-size:12px;color:var(--muted);">No media selected</span>`;
+    return;
+  }
+  if (type === "video") {
+    const yt = formatYoutubeEmbed(url);
+    box.innerHTML = yt
+      ? `<iframe src="${escapeHtml(yt)}" style="width:100%;height:100%;border:none;"></iframe>`
+      : `<video src="${escapeHtml(url)}" controls style="width:100%;height:100%;object-fit:cover;"></video>`;
+  } else {
+    box.innerHTML = `<img src="${escapeHtml(url)}" alt="Preview">`;
+  }
+}
+
+function openMediaEditModal(id) {
+  const item = mediaPosts.find(m => m.id === id);
+  if (!item) return;
+  pendingReplacementData = null;
+
+  document.getElementById("editMediaId").value = item.id;
+  document.getElementById("editMediaTitle").value = item.title;
+  document.getElementById("editMediaType").value = item.type;
+  document.getElementById("editMediaPlacement").value = item.placement;
+  document.getElementById("editMediaFile").value = "";
+  document.getElementById("editMediaUrl").value = item.url.startsWith("data:") ? "" : item.url;
+
+  renderPreviewBox("editMediaCurrentPreview", item.url, item.type);
+  document.getElementById("mediaEditModal").classList.add("show");
+}
+
+function previewReplacementFile() {
+  const fileInput = document.getElementById("editMediaFile");
+  if (!fileInput.files || !fileInput.files[0]) return;
+  const file = fileInput.files[0];
+  const detectedType = file.type.startsWith("video") ? "video" : "image";
+  document.getElementById("editMediaType").value = detectedType;
+  document.getElementById("editMediaUrl").value = "";
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    pendingReplacementData = { url: e.target.result, type: detectedType };
+    renderPreviewBox("editMediaCurrentPreview", pendingReplacementData.url, pendingReplacementData.type);
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewReplacementUrl() {
+  const url = document.getElementById("editMediaUrl").value.trim();
+  const type = document.getElementById("editMediaType").value;
+  if (!url) return;
+  document.getElementById("editMediaFile").value = "";
+  pendingReplacementData = { url, type };
+  renderPreviewBox("editMediaCurrentPreview", url, type);
+}
+
+function resetReplacementMedia() {
+  const id = document.getElementById("editMediaId").value;
+  const item = mediaPosts.find(m => m.id === id);
+  if (!item) return;
+  pendingReplacementData = null;
+  document.getElementById("editMediaFile").value = "";
+  document.getElementById("editMediaUrl").value = item.url.startsWith("data:") ? "" : item.url;
+  document.getElementById("editMediaType").value = item.type;
+  renderPreviewBox("editMediaCurrentPreview", item.url, item.type);
+}
+
+function closeMediaEditModal() {
+  pendingReplacementData = null;
+  document.getElementById("mediaEditModal").classList.remove("show");
+}
+
+function saveMediaEdit() {
+  const id = document.getElementById("editMediaId").value;
+  const idx = mediaPosts.findIndex(m => m.id === id);
+  if (idx < 0) return;
+
+  const newTitle = document.getElementById("editMediaTitle").value.trim();
+  const newType = document.getElementById("editMediaType").value;
+  const newPlacement = document.getElementById("editMediaPlacement").value;
+  const newUrlField = document.getElementById("editMediaUrl").value.trim();
+
+  if (!newTitle) return alert("Please enter a title or caption.");
+
+  const previousItem = { ...mediaPosts[idx] };
+  let finalUrl = mediaPosts[idx].url;
+  let finalType = newType;
+
+  if (pendingReplacementData) {
+    finalUrl = pendingReplacementData.url;
+    finalType = pendingReplacementData.type;
+  } else if (newUrlField) {
+    finalUrl = newUrlField;
+  }
+
+  mediaPosts[idx] = {
+    ...mediaPosts[idx],
+    title: newTitle,
+    type: finalType,
+    placement: newPlacement,
+    url: finalUrl,
+    date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + " (Edited)"
+  };
+
+  if (!saveAll()) {
+    mediaPosts[idx] = previousItem;
+    return;
+  }
+  renderPublicMedia();
+  renderAdminMediaList();
+  closeMediaEditModal();
+  alert("Picture/media updated!");
+}
+
+function deleteMediaPost(id) {
+  mediaPosts = mediaPosts.filter(m => m.id !== id);
+  saveAll();
+  renderPublicMedia();
+  renderAdminMediaList();
+}
+
+function renderAdminMediaList() {
+  const box = document.getElementById("adminMediaList");
+  if (!box) return;
+  box.innerHTML = mediaPosts.length ? mediaPosts.map(m => {
+    const safeTitle = escapeHtml(m.title);
+    const safeId = escapeHtml(m.id);
+    const previewHtml = m.type === "image"
+      ? `<img src="${escapeHtml(m.url)}" alt="${safeTitle}" class="thumb-preview">`
+      : `<div class="thumb-preview" style="display:flex;align-items:center;justify-content:center;background:#EDE7F6;font-weight:700;color:var(--purple);font-size:11px;">VIDEO</div>`;
+    return `
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px;">
+          ${previewHtml}
+          <div>
+            <b>${safeTitle}</b> <span class="badge">${escapeHtml(String(m.type || "").toUpperCase())}</span>
+            <div style="font-size:12px;color:var(--muted);">Updated: ${escapeHtml(m.date)} | Visible on: <b>${escapeHtml(String(m.placement || "").toUpperCase())}</b></div>
+          </div>
+        </div>
+        <div>
+          <button class="small-btn" style="background:#FF8A00;" onclick="openMediaEditModal('${safeId}')">Edit / Change Picture</button>
+          <button class="small-btn red" onclick="deleteMediaPost('${safeId}')">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join("") : "<p>No media uploaded yet.</p>";
+}
+
+function openLogin() {
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("loginDrawer").classList.add("open");
+}
+function openLogout() {
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("logoutDrawer").classList.add("open");
+}
+function closeAll() {
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("loginDrawer").classList.remove("open");
+  document.getElementById("logoutDrawer").classList.remove("open");
+}
+
+function doLogin() {
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("loginPass").value;
+  const err = document.getElementById("loginError");
+  err.textContent = "";
+
+  let found = null;
+  for (let key in LOGINS) {
+    if (LOGINS[key].email.toLowerCase() === email && LOGINS[key].pass === pass) {
+      found = { ...LOGINS[key] };
+      break;
+    }
+  }
+  if (!found) {
+    const t = teachers.find(x => x.email.toLowerCase() === email && x.pass === pass);
+    if (t) found = { email: t.email, pass: t.pass, role: "teacher", name: t.name, assignedClass: t.assignedClass || "", subjects: t.subjects || [] };
+  }
+  if (!found) {
+    const h = headmasters.find(x => x.email.toLowerCase() === email && x.pass === pass);
+    if (h) found = { email: h.email, pass: h.pass, role: "headmaster", name: h.name, assignedClass: "" };
+  }
+  if (!found) {
+    const f = financePersons.find(x => x.email.toLowerCase() === email && x.pass === pass);
+    if (f) found = { email: f.email, pass: f.pass, role: "finance", name: f.name, assignedClass: "" };
+  }
+
+  if (!found) {
+    err.textContent = "Invalid email or password.";
+    return;
+  }
+
+  if (found.role === "teacher") {
+    const tRecord = teachers.find(x => x.email.toLowerCase() === found.email.toLowerCase());
+    if (tRecord) {
+      found.assignedClass = tRecord.assignedClass || "";
+      found.subjects = tRecord.subjects || [];
+      found.name = tRecord.name;
+    }
+  }
+
+  currentUser = found;
+  sessionStorage.setItem("ms_currentUser", JSON.stringify(currentUser));
+  closeAll();
+  loadDashboard();
+}
+
+function doLogout() {
+  const pass = document.getElementById("logoutPass").value;
+  if (pass !== currentUser.pass) {
+    document.getElementById("logoutError").textContent = "Incorrect password.";
+    return;
+  }
+  currentUser = null;
+  sessionStorage.removeItem("ms_currentUser");
+  document.getElementById("logoutPass").value = "";
+  document.getElementById("logoutError").textContent = "";
+  closeAll();
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("welcomeBox").classList.remove("hidden");
+}
+
+function loadDashboard() {
+  document.getElementById("welcomeBox").classList.add("hidden");
+  document.getElementById("publicGalleryBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("dashTitle").textContent = `Welcome, ${currentUser.name}`;
+  document.getElementById("welcomeEmail").textContent = currentUser.email;
+  document.getElementById("roleBadge").textContent = currentUser.role.toUpperCase();
+
+  const isSubjectOnlyTeacher = currentUser.role === "teacher" && !currentUser.assignedClass;
+  const isAssignedClassTeacher = currentUser.role === "teacher" && !!currentUser.assignedClass;
+
+  if (currentUser.role === "teacher") {
+    document.getElementById("classBadge").textContent = currentUser.assignedClass
+      ? `Class Teacher: ${currentUser.assignedClass}`
+      : "Subject Teacher (No Assigned Class)";
+  } else {
+    document.getElementById("classBadge").textContent = "Full School Access";
+  }
+
+  ["overallAdmin","overallFinance","overallTeacher","overallHeadmaster"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  if (currentUser.role === "admin") document.getElementById("overallAdmin").classList.remove("hidden");
+  if (currentUser.role === "finance") document.getElementById("overallFinance").classList.remove("hidden");
+  if (currentUser.role === "headmaster") document.getElementById("overallHeadmaster").classList.remove("hidden");
+  if (currentUser.role === "teacher") {
+    document.getElementById("overallTeacher").classList.remove("hidden");
+    document.getElementById("tStatLabel1").textContent = isAssignedClassTeacher ? `Students in ${currentUser.assignedClass}` : "My Assigned Subjects";
+    document.getElementById("tStatLabel2").textContent = isAssignedClassTeacher ? "Total Marks Recorded for Class" : "Marks I Entered";
+  }
+
+  const allTabs = ["teachers","headmasters","financePersons","classFees","media","admit","students","attendance","finance","report","mySubjects"];
+  allTabs.forEach(t => document.getElementById("btn-" + t).classList.add("hidden"));
+
+  let allowedTabs = [];
+  if (currentUser.role === "admin") {
+    allowedTabs = ["teachers","headmasters","financePersons","classFees","media","admit","students","attendance","finance","report"];
+  } else if (currentUser.role === "headmaster") {
+    allowedTabs = ["teachers","classFees","admit","students","attendance","finance","report"];
+  } else if (currentUser.role === "finance") {
+    allowedTabs = ["classFees","finance","students"];
+  } else if (isAssignedClassTeacher) {
+    allowedTabs = ["students","attendance","report","mySubjects"];
+  } else if (isSubjectOnlyTeacher) {
+    allowedTabs = ["report","mySubjects"];
+  }
+
+  allowedTabs.forEach(t => document.getElementById("btn-" + t).classList.remove("hidden"));
+
+  const rcSection = document.getElementById("reportCardSection");
+  const printBtnBottom = document.getElementById("printRcBtnBottom");
+  const clearReportsBtn = document.getElementById("clearReportsBtn");
+  const subjBanner = document.getElementById("subjectTeacherBanner");
+  const classBanner = document.getElementById("classTeacherBanner");
+  const headCommentGroup = document.getElementById("headCommentGroup");
+
+  if (isSubjectOnlyTeacher) {
+    rcSection.classList.add("hidden");
+    printBtnBottom.classList.add("hidden");
+    clearReportsBtn.classList.add("hidden");
+    headCommentGroup.classList.add("hidden");
+    subjBanner.classList.remove("hidden");
+    classBanner.classList.add("hidden");
+  } else {
+    rcSection.classList.remove("hidden");
+    printBtnBottom.classList.remove("hidden");
+    clearReportsBtn.classList.remove("hidden");
+    headCommentGroup.classList.remove("hidden");
+    subjBanner.classList.add("hidden");
+    if (isAssignedClassTeacher) classBanner.classList.remove("hidden");
+    else classBanner.classList.add("hidden");
+  }
+
+  updateOverallStats();
+  renderNotices();
+  showTab(allowedTabs[0]);
+}
+
+function showTab(tabName) {
+  const allTabs = ["teachers","headmasters","financePersons","classFees","media","admit","students","attendance","finance","report","mySubjects"];
+  allTabs.forEach(t => {
+    document.getElementById("tab-" + t).classList.add("hidden");
+    document.getElementById("btn-" + t).classList.remove("active");
+  });
+  document.getElementById("tab-" + tabName).classList.remove("hidden");
+  document.getElementById("btn-" + tabName).classList.add("active");
+
+  if (tabName === "teachers") renderTeachers();
+  if (tabName === "headmasters") renderHeadmasters();
+  if (tabName === "financePersons") renderFinancePersons();
+  if (tabName === "classFees") { renderClassFees(); renderFeeHistory(); }
+  if (tabName === "media") renderAdminMediaList();
+  if (tabName === "admit") renderAdmitted();
+  if (tabName === "students") renderStudents();
+  if (tabName === "attendance") renderAttendance();
+  if (tabName === "finance") renderFinance();
+  if (tabName === "report") initReportsTab();
+  if (tabName === "mySubjects") renderMySubjects();
+}
+
+function updateOverallStats() {
+  const totalFees = students.reduce((sum, s) => sum + Number(s.fees || 0), 0);
+  const totalPaid = students.reduce((sum, s) => sum + Number(s.paid || 0), 0);
+
+  document.getElementById("oTeachers").textContent = teachers.length;
+  document.getElementById("oStudents").textContent = students.length;
+  document.getElementById("oPaid").textContent = "GH" + totalPaid;
+  document.getElementById("oExpected").textContent = "GH" + totalFees;
+  document.getElementById("oReports").textContent = reports.length;
+
+  document.getElementById("fStudents").textContent = students.length;
+  document.getElementById("fPaid").textContent = "GH" + totalPaid;
+  document.getElementById("fExpected").textContent = "GH" + totalFees;
+
+  document.getElementById("hStudents").textContent = students.length;
+  document.getElementById("hTeachers").textContent = teachers.length;
+  document.getElementById("hTotalFees").textContent = "GH" + totalFees;
+  document.getElementById("hPaid").textContent = "GH" + totalPaid;
+
+  const today = new Date().toISOString().split("T")[0];
+  const todayAtt = attendance[today] || {};
+  let pres = 0, abs = 0;
+  Object.values(todayAtt).forEach(v => { if (v === "Present") pres++; if (v === "Absent") abs++; });
+  document.getElementById("hPresent").textContent = pres;
+  document.getElementById("hAbsent").textContent = abs;
+
+  if (currentUser && currentUser.role === "teacher") {
+    if (currentUser.assignedClass) {
+      const classStudents = students.filter(s => s.cls === currentUser.assignedClass);
+      const classReports = reports.filter(r => r.cls === currentUser.assignedClass);
+      document.getElementById("tStudents").textContent = classStudents.length;
+      document.getElementById("tReports").textContent = classReports.length;
+    } else {
+      const mySubjs = currentUser.subjects || [];
+      const myMarks = reports.filter(r => mySubjs.includes(r.subject));
+      document.getElementById("tStudents").textContent = mySubjs.length;
+      document.getElementById("tReports").textContent = myMarks.length;
+    }
+  }
+}
+
+function renderClassFees() {
+  const container = document.getElementById("classFeesList");
+  container.innerHTML = ALL_CLASSES.map(c => `
+    <div style="min-width:140px;background:rgba(255,255,255,.75);padding:10px;border-radius:14px;">
+      <label>${escapeHtml(c)} (GH)</label>
+      <input type="number" id="fee-${c.replace(/\s+/g,'_')}" value="${Number(classFees[c] || 0)}">
+    </div>
+  `).join("");
+  const total = Object.values(classFees).reduce((a, b) => a + Number(b), 0);
+  document.getElementById("classFeesSummary").textContent = `Sum of all class term rates: GH${total}`;
+}
+
+function saveClassFees() {
+  const now = new Date();
+  const timestamp = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + " at " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  let changesMade = 0;
+
+  ALL_CLASSES.forEach(c => {
+    const input = document.getElementById("fee-" + c.replace(/\s+/g, '_'));
+    if (!input) return;
+    const oldVal = Number(classFees[c] || 0);
+    const newVal = Number(input.value || 0);
+
+    if (oldVal !== newVal) {
+      classFees[c] = newVal;
+      changesMade++;
+      const entry = {
+        id: "fh" + Date.now() + Math.random(),
+        date: timestamp,
+        cls: c,
+        oldFee: oldVal,
+        newFee: newVal,
+        changedBy: `${currentUser.name} (${currentUser.role.toUpperCase()})`
+      };
+      feeHistory.unshift(entry);
+      feeNotices.unshift({ ...entry, read: false });
+    }
+  });
+
+  saveAll();
+  renderClassFees();
+  renderFeeHistory();
+  renderNotices();
+  if (changesMade > 0) {
+    alert(`Saved! ${changesMade} class fee change(s) logged in the Fee Change History below.`);
+  } else {
+    alert("No changes were detected in the class fees.");
+  }
+}
+
+function renderFeeHistory() {
+  const tbody = document.getElementById("feeHistoryTable");
+  if (!tbody) return;
+  if (!feeHistory.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No fee changes recorded yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = feeHistory.map(h => {
+    const diff = h.newFee - h.oldFee;
+    const diffStr = diff > 0 ? `<span style="color:#D32F2F;font-weight:700;">+GH${diff}</span>` : `<span style="color:#00A651;font-weight:700;">-GH${Math.abs(diff)}</span>`;
+    return `
+      <tr>
+        <td><b>${escapeHtml(h.date)}</b></td>
+        <td>${escapeHtml(h.cls)}</td>
+        <td>GH${Number(h.oldFee)}</td>
+        <td><b>GH${Number(h.newFee)}</b></td>
+        <td>${diffStr}</td>
+        <td>${escapeHtml(h.changedBy)}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function clearFeeHistory() {
+  if (!confirm("Clear the fee change history log?")) return;
+  feeHistory = [];
+  saveAll();
+  renderFeeHistory();
+}
+
+function updateAllStudentsFees() {
+  students.forEach(s => {
+    if (classFees[s.cls] !== undefined) s.fees = Number(classFees[s.cls]);
+  });
+  saveAll();
+  updateOverallStats();
+  alert("All existing students updated to the new class fees!");
+}
+
+function renderNotices() {
+  const box = document.getElementById("noticesBox");
+  const unread = feeNotices.filter(n => !n.read);
+  if (!unread.length || !currentUser || currentUser.role === "teacher") {
+    box.classList.add("hidden");
+    return;
+  }
+  box.classList.remove("hidden");
+  document.getElementById("noticeBadge").textContent = `${unread.length} new`;
+  document.getElementById("noticesList").innerHTML = unread.map(n => `
+    <div style="padding:6px 0;border-bottom:1px solid #EDE7F6;font-size:13px;">
+      <b>${escapeHtml(n.cls)}</b> fee changed from GH${Number(n.oldFee)} to <b>GH${Number(n.newFee)}</b> on ${escapeHtml(n.date)} by ${escapeHtml(n.changedBy)}
+    </div>
+  `).join("");
+}
+
+function markNoticesRead() {
+  feeNotices.forEach(n => n.read = true);
+  saveAll();
+  renderNotices();
+}
+
+/* ================= TEACHERS, HEADMASTERS & FINANCE STAFF ================= */
+function renderTeachers() {
+  const chipBox = document.getElementById("teacherSubjectChips");
+  chipBox.innerHTML = ALL_SUBJECTS.map(sub => {
+    const sel = selectedNewTeacherSubjects.includes(sub) ? "selected" : "";
+    return `<div class="chip ${sel}" onclick="toggleNewTeacherSubj('${escapeHtml(sub).replace(/'/g, "&#39;")}')">${escapeHtml(sub)}</div>`;
+  }).join("");
+  document.getElementById("selectedTeacherSubjects").textContent = selectedNewTeacherSubjects.length ? selectedNewTeacherSubjects.join(", ") : "None yet";
+
+  document.getElementById("teacherList").innerHTML = teachers.map(t => `
+    <div class="card">
+      <div>
+        <b>${escapeHtml(t.name)}</b> (${escapeHtml(t.email)})<br>
+        <span class="badge" style="background:${t.assignedClass ? '#FFD93D' : '#EDE7F6'};">
+          ${t.assignedClass ? 'Assigned Class: ' + escapeHtml(t.assignedClass) : 'No Class (Subject Teacher)'}
+        </span>
+        <div style="margin-top:6px;">
+          ${(t.subjects || []).map(s => `<span class="subject-chip">${escapeHtml(s)}</span>`).join("")}
+        </div>
+      </div>
+      <div>
+        <button class="small-btn" style="background:#FF8A00;" onclick="editTeacher('${escapeHtml(t.id)}')">Edit</button>
+        <button class="small-btn red" onclick="deleteTeacher('${escapeHtml(t.id)}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleNewTeacherSubj(sub) {
+  if (selectedNewTeacherSubjects.includes(sub)) {
+    selectedNewTeacherSubjects = selectedNewTeacherSubjects.filter(s => s !== sub);
+  } else {
+    selectedNewTeacherSubjects.push(sub);
+  }
+  renderTeachers();
+}
+
+function editTeacher(id) {
+  const t = teachers.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById("editTeacherId").value = t.id;
+  document.getElementById("teacherFormTitle").textContent = "Edit Teacher - Class & Subjects";
+  document.getElementById("tName").value = t.name;
+  document.getElementById("tEmail").value = t.email;
+  document.getElementById("tPass").value = t.pass;
+  document.getElementById("tClass").value = t.assignedClass || "";
+  selectedNewTeacherSubjects = [...(t.subjects || [])];
+  document.getElementById("saveTeacherBtn").textContent = "Update Teacher";
+  document.getElementById("cancelTeacherEditBtn").classList.remove("hidden");
+  renderTeachers();
+  window.scrollTo({ top: 220, behavior: "smooth" });
+}
+
+function resetTeacherForm() {
+  document.getElementById("editTeacherId").value = "";
+  document.getElementById("teacherFormTitle").textContent = "Add Teacher - Give Class - Add Subjects";
+  document.getElementById("tName").value = "";
+  document.getElementById("tEmail").value = "";
+  document.getElementById("tPass").value = "";
+  document.getElementById("tClass").value = "";
+  document.getElementById("tSubjectExtra").value = "";
+  selectedNewTeacherSubjects = [];
+  document.getElementById("saveTeacherBtn").textContent = "Add Teacher";
+  document.getElementById("cancelTeacherEditBtn").classList.add("hidden");
+  renderTeachers();
+}
+
+function saveTeacher() {
+  const editId = document.getElementById("editTeacherId").value;
+  const name = document.getElementById("tName").value.trim();
+  const email = document.getElementById("tEmail").value.trim();
+  const pass = document.getElementById("tPass").value.trim();
+  const assignedClass = document.getElementById("tClass").value;
+  const extra = document.getElementById("tSubjectExtra").value.split(",").map(s => s.trim()).filter(Boolean);
+
+  if (!name || !email || !pass) return alert("Please fill Name, Email, and Password.");
+  const combinedSubjects = Array.from(new Set([...selectedNewTeacherSubjects, ...extra]));
+  extra.forEach(s => { if (!ALL_SUBJECTS.includes(s)) ALL_SUBJECTS.push(s); });
+
+  if (editId) {
+    const idx = teachers.findIndex(t => t.id === editId);
+    if (idx >= 0) {
+      teachers[idx] = { ...teachers[idx], name, email, pass, assignedClass, subjects: combinedSubjects };
+      if (currentUser && currentUser.email.toLowerCase() === email.toLowerCase()) {
+        currentUser.name = name;
+        currentUser.pass = pass;
+        currentUser.assignedClass = assignedClass;
+        currentUser.subjects = combinedSubjects;
+        sessionStorage.setItem("ms_currentUser", JSON.stringify(currentUser));
+        loadDashboard();
+        showTab("teachers");
+      }
+    }
+    alert("Teacher updated!");
+  } else {
+    teachers.push({ id: "t" + Date.now(), name, email, pass, assignedClass, subjects: combinedSubjects });
+    alert("Teacher added!");
+  }
+
+  resetTeacherForm();
+  saveAll();
+  renderTeachers();
+  updateOverallStats();
+}
+
+function deleteTeacher(id) {
+  if (!confirm("Delete this teacher?")) return;
+  if (document.getElementById("editTeacherId").value === id) resetTeacherForm();
+  teachers = teachers.filter(t => t.id !== id);
+  saveAll();
+  renderTeachers();
+  updateOverallStats();
+}
+
+function editHeadmaster(id) {
+  const h = headmasters.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById("editHeadmasterId").value = h.id;
+  document.getElementById("headmasterFormTitle").textContent = "Edit Headmaster";
+  document.getElementById("hName").value = h.name;
+  document.getElementById("hEmail").value = h.email;
+  document.getElementById("hPass").value = h.pass;
+  document.getElementById("hPhone").value = h.phone || "";
+  document.getElementById("saveHeadmasterBtn").textContent = "Update Headmaster";
+  document.getElementById("cancelHeadmasterEditBtn").classList.remove("hidden");
+  window.scrollTo({ top: 220, behavior: "smooth" });
+}
+
+function resetHeadmasterForm() {
+  document.getElementById("editHeadmasterId").value = "";
+  document.getElementById("headmasterFormTitle").textContent = "Add Headmaster";
+  document.getElementById("hName").value = "";
+  document.getElementById("hEmail").value = "";
+  document.getElementById("hPass").value = "";
+  document.getElementById("hPhone").value = "";
+  document.getElementById("saveHeadmasterBtn").textContent = "Add Headmaster";
+  document.getElementById("cancelHeadmasterEditBtn").classList.add("hidden");
+}
+
+function saveHeadmaster() {
+  const editId = document.getElementById("editHeadmasterId").value;
+  const name = document.getElementById("hName").value.trim();
+  const email = document.getElementById("hEmail").value.trim();
+  const pass = document.getElementById("hPass").value.trim();
+  const phone = document.getElementById("hPhone").value.trim();
+  if (!name || !email || !pass) return alert("Fill Name, Email, and Password.");
+
+  if (editId) {
+    const idx = headmasters.findIndex(h => h.id === editId);
+    if (idx >= 0) {
+      headmasters[idx] = { ...headmasters[idx], name, email, pass, phone };
+      if (currentUser && currentUser.email.toLowerCase() === email.toLowerCase()) {
+        currentUser.name = name;
+        currentUser.pass = pass;
+        sessionStorage.setItem("ms_currentUser", JSON.stringify(currentUser));
+        loadDashboard();
+        showTab("headmasters");
+      }
+    }
+    alert("Headmaster updated!");
+  } else {
+    headmasters.push({ id: "h" + Date.now(), name, email, pass, phone });
+    alert("Headmaster added!");
+  }
+
+  resetHeadmasterForm();
+  saveAll();
+  renderHeadmasters();
+}
+
+function deleteHeadmaster(id) {
+  if (!confirm("Delete this headmaster?")) return;
+  if (document.getElementById("editHeadmasterId").value === id) resetHeadmasterForm();
+  headmasters = headmasters.filter(h => h.id !== id);
+  saveAll();
+  renderHeadmasters();
+}
+
+function renderHeadmasters() {
+  document.getElementById("headmasterList").innerHTML = headmasters.length ? headmasters.map(h => `
+    <div class="card">
+      <div><b>${escapeHtml(h.name)}</b> - ${escapeHtml(h.email)} (${escapeHtml(h.phone || 'No phone')})</div>
+      <div>
+        <button class="small-btn" style="background:#FF8A00;" onclick="editHeadmaster('${escapeHtml(h.id)}')">Edit</button>
+        <button class="small-btn red" onclick="deleteHeadmaster('${escapeHtml(h.id)}')">Delete</button>
+      </div>
+    </div>
+  `).join("") : "<p style='color:var(--muted);'>No headmasters added yet.</p>";
+}
+
+function editFinancePerson(id) {
+  const f = financePersons.find(x => x.id === id);
+  if (!f) return;
+  document.getElementById("editFinancePersonId").value = f.id;
+  document.getElementById("financePersonFormTitle").textContent = "Edit Finance Person";
+  document.getElementById("fName").value = f.name;
+  document.getElementById("fEmail").value = f.email;
+  document.getElementById("fPass").value = f.pass;
+  document.getElementById("fPhone").value = f.phone || "";
+  document.getElementById("saveFinancePersonBtn").textContent = "Update Finance Person";
+  document.getElementById("cancelFinancePersonEditBtn").classList.remove("hidden");
+  window.scrollTo({ top: 220, behavior: "smooth" });
+}
+
+function resetFinancePersonForm() {
+  document.getElementById("editFinancePersonId").value = "";
+  document.getElementById("financePersonFormTitle").textContent = "Add Finance Person";
+  document.getElementById("fName").value = "";
+  document.getElementById("fEmail").value = "";
+  document.getElementById("fPass").value = "";
+  document.getElementById("fPhone").value = "";
+  document.getElementById("saveFinancePersonBtn").textContent = "Add Finance Person";
+  document.getElementById("cancelFinancePersonEditBtn").classList.add("hidden");
+}
+
+function saveFinancePerson() {
+  const editId = document.getElementById("editFinancePersonId").value;
+  const name = document.getElementById("fName").value.trim();
+  const email = document.getElementById("fEmail").value.trim();
+  const pass = document.getElementById("fPass").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  if (!name || !email || !pass) return alert("Fill Name, Email, and Password.");
+
+  if (editId) {
+    const idx = financePersons.findIndex(f => f.id === editId);
+    if (idx >= 0) {
+      financePersons[idx] = { ...financePersons[idx], name, email, pass, phone };
+      if (currentUser && currentUser.email.toLowerCase() === email.toLowerCase()) {
+        currentUser.name = name;
+        currentUser.pass = pass;
+        sessionStorage.setItem("ms_currentUser", JSON.stringify(currentUser));
+        loadDashboard();
+        showTab("financePersons");
+      }
+    }
+    alert("Finance person updated!");
+  } else {
+    financePersons.push({ id: "f" + Date.now(), name, email, pass, phone });
+    alert("Finance person added!");
+  }
+
+  resetFinancePersonForm();
+  saveAll();
+  renderFinancePersons();
+}
+
+function deleteFinancePerson(id) {
+  if (!confirm("Delete this finance person?")) return;
+  if (document.getElementById("editFinancePersonId").value === id) resetFinancePersonForm();
+  financePersons = financePersons.filter(f => f.id !== id);
+  saveAll();
+  renderFinancePersons();
+}
+
+function renderFinancePersons() {
+  document.getElementById("financePersonList").innerHTML = financePersons.length ? financePersons.map(f => `
+    <div class="card">
+      <div><b>${escapeHtml(f.name)}</b> - ${escapeHtml(f.email)} (${escapeHtml(f.phone || 'No phone')})</div>
+      <div>
+        <button class="small-btn" style="background:#FF8A00;" onclick="editFinancePerson('${escapeHtml(f.id)}')">Edit</button>
+        <button class="small-btn red" onclick="deleteFinancePerson('${escapeHtml(f.id)}')">Delete</button>
+      </div>
+    </div>
+  `).join("") : "<p style='color:var(--muted);'>No finance persons added yet.</p>";
+}
+
+function onAdmitClassChange() {
+  const cls = document.getElementById("aClass").value;
+  const fee = classFees[cls] || 0;
+  document.getElementById("admitFeeLabel").textContent = "GH" + fee;
+  document.getElementById("aFees").value = fee;
+}
+function onClassChange() {
+  const cls = document.getElementById("sClass").value;
+  document.getElementById("sFees").value = classFees[cls] || 0;
+}
+
+function admitStudent() {
+  const name = document.getElementById("aName").value.trim().toUpperCase();
+  const cls = document.getElementById("aClass").value;
+  const guardian = document.getElementById("aGuardian").value.trim();
+  const phone = document.getElementById("aPhone").value.trim();
+  const fees = Number(document.getElementById("aFees").value || 0);
+  const paid = Number(document.getElementById("aPaid").value || 0);
+  const admDate = document.getElementById("aAdmDate").value || new Date().toISOString().split("T")[0];
+
+  if (!name || !guardian) return alert("Please enter Student Name and Guardian Name.");
+  students.unshift({ id: "s" + Date.now(), name, cls, guardian, phone, fees, paid, admDate });
+  saveAll();
+  renderAdmitted();
+  updateOverallStats();
+  document.getElementById("aName").value = "";
+  alert(`${name} admitted to ${cls}!`);
+}
+
+function renderAdmitted() {
+  document.getElementById("admittedList").innerHTML = students.slice(0, 6).map(s => `
+    <div class="card">
+      <div><b>${escapeHtml(s.name)}</b> - <span class="badge">${escapeHtml(s.cls)}</span><br><small>Guardian: ${escapeHtml(s.guardian)} (${escapeHtml(s.phone)})</small></div>
+      <div>Paid: <b>GH${Number(s.paid)}</b> / GH${Number(s.fees)}</div>
+    </div>
+  `).join("");
+}
+
+function addStudent() {
+  const name = document.getElementById("sName").value.trim().toUpperCase();
+  const cls = document.getElementById("sClass").value;
+  const guardian = document.getElementById("sGuardian").value.trim();
+  const phone = document.getElementById("sPhone").value.trim();
+  const fees = Number(document.getElementById("sFees").value || 0);
+  const paid = Number(document.getElementById("sPaid").value || 0);
+
+  if (!name) return alert("Enter student name.");
+  students.unshift({ id: "s" + Date.now(), name, cls, guardian, phone, fees, paid });
+  saveAll();
+  renderStudents();
+  updateOverallStats();
+  document.getElementById("sName").value = "";
+}
+
+function renderStudents() {
+  const search = (document.getElementById("studentSearch")?.value || "").trim().toLowerCase();
+  const classFilter = document.getElementById("studentClassFilter")?.value || "ALL";
+
+  let visibleStudents = (currentUser.role === "teacher" && currentUser.assignedClass)
+    ? students.filter(s => s.cls === currentUser.assignedClass)
+    : students;
+
+  if (classFilter !== "ALL") {
+    visibleStudents = visibleStudents.filter(s => s.cls === classFilter);
+  }
+  if (search) {
+    visibleStudents = visibleStudents.filter(s =>
+      String(s.name).toLowerCase().includes(search) ||
+      String(s.guardian || "").toLowerCase().includes(search) ||
+      String(s.phone || "").toLowerCase().includes(search)
+    );
+  }
+
+  document.getElementById("studentCount").textContent = visibleStudents.length;
+  document.getElementById("studentList").innerHTML = visibleStudents.length ? visibleStudents.map(s => `
+    <div class="card">
+      <div><b>${escapeHtml(s.name)}</b> <span class="badge">${escapeHtml(s.cls)}</span><br><small>${escapeHtml(s.guardian || '')} ${escapeHtml(s.phone || '')}</small></div>
+      <button class="small-btn red" onclick="deleteStudent('${escapeHtml(s.id)}')">Remove</button>
+    </div>
+  `).join("") : "<p style='color:var(--muted);'>No matching students found.</p>";
+}
+
+function deleteStudent(id) {
+  students = students.filter(s => s.id !== id);
+  saveAll();
+  renderStudents();
+  updateOverallStats();
+}
+
+function renderAttendance() {
+  const today = new Date().toISOString().split("T")[0];
+  if (!attendance[today]) attendance[today] = {};
+
+  if (currentUser.role === "headmaster" || currentUser.role === "admin") {
+    document.getElementById("headmasterAttendanceSummary").classList.remove("hidden");
+    document.getElementById("attendanceSummaryTable").innerHTML = ALL_CLASSES.map(c => {
+      const clsSt = students.filter(s => s.cls === c);
+      let p = 0, a = 0;
+      clsSt.forEach(s => {
+        if (attendance[today][s.id] === "Present") p++;
+        if (attendance[today][s.id] === "Absent") a++;
+      });
+      return `<tr><td><b>${escapeHtml(c)}</b></td><td>${clsSt.length}</td><td style="color:#00A651;font-weight:700;">${p}</td><td style="color:#D32F2F;font-weight:700;">${a}</td></tr>`;
+    }).join("");
+  }
+
+  const listStudents = (currentUser.role === "teacher" && currentUser.assignedClass)
+    ? students.filter(s => s.cls === currentUser.assignedClass)
+    : students;
+
+  document.getElementById("attendanceList").innerHTML = listStudents.map(s => {
+    const status = attendance[today][s.id] || "Not Marked";
+    return `
+      <div class="card">
+        <div><b>${escapeHtml(s.name)}</b> (${escapeHtml(s.cls)}) - <span class="badge">${escapeHtml(status)}</span></div>
+        <div>
+          <button class="small-btn" style="background:#00A651;" onclick="markAtt('${escapeHtml(s.id)}','Present')">Present</button>
+          <button class="small-btn red" onclick="markAtt('${escapeHtml(s.id)}','Absent')">Absent</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function markAtt(studentId, status) {
+  const today = new Date().toISOString().split("T")[0];
+  if (!attendance[today]) attendance[today] = {};
+  attendance[today][studentId] = status;
+  saveAll();
+  renderAttendance();
+  updateOverallStats();
+}
+
+function renderFinance() {
+  document.getElementById("finStudent").innerHTML = students.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.cls)}) - Bal: GH${Number(s.fees) - Number(s.paid)}</option>`).join("");
+  let totalFees = 0, totalPaid = 0;
+  document.getElementById("financeTable").innerHTML = students.map(s => {
+    totalFees += Number(s.fees);
+    totalPaid += Number(s.paid);
+    const bal = Number(s.fees) - Number(s.paid);
+    return `
+      <tr>
+        <td><b>${escapeHtml(s.name)}</b></td><td>${escapeHtml(s.cls)}</td><td>${escapeHtml(s.guardian || '-')}</td>
+        <td>GH${Number(s.fees)}</td><td style="color:#00A651;font-weight:700;">GH${Number(s.paid)}</td>
+        <td style="color:${bal > 0 ? '#D32F2F' : '#00A651'};font-weight:700;">GH${bal}</td>
+        <td><span class="badge">${bal <= 0 ? 'PAID' : 'OWING'}</span></td>
+        <td class="no-print">
+          <button class="small-btn" style="background:var(--purple);" onclick="document.getElementById('finStudent').value='${escapeHtml(s.id)}'">Select</button>
+          <button class="small-btn" style="background:#00A651;" onclick="openStudentReceipt('${escapeHtml(s.id)}')">Receipt</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+  document.getElementById("finSummary").textContent = `Expected: GH${totalFees} | Collected: GH${totalPaid} | Outstanding Balance: GH${totalFees - totalPaid}`;
+  document.getElementById("paymentHistory").innerHTML = payments.map(p => `
+    <div class="card">
+      <div><b>${escapeHtml(p.studentName)}</b> paid <b>GH${Number(p.amount)}</b> (${escapeHtml(p.note || 'Cash')}) <small>${escapeHtml(p.date)}</small></div>
+      <button class="small-btn" style="background:#00A651;" onclick="openStudentReceipt('${escapeHtml(p.studentId)}','${escapeHtml(p.id)}')">Print Receipt</button>
+    </div>
+  `).join("");
+}
+
+function addPayment() {
+  const sId = document.getElementById("finStudent").value;
+  const amt = Number(document.getElementById("finAddAmount").value || 0);
+  const date = document.getElementById("finDate").value || new Date().toISOString().split("T")[0];
+  const note = document.getElementById("finNote").value.trim();
+  const st = students.find(s => s.id === sId);
+  if (!st || amt <= 0) return alert("Select a student and enter a valid amount.");
+
+  st.paid = Number(st.paid) + amt;
+  const newPayment = { id: "p" + Date.now(), studentId: st.id, studentName: st.name, amount: amt, date, note };
+  payments.unshift(newPayment);
+  saveAll();
+  renderFinance();
+  updateOverallStats();
+  document.getElementById("finAddAmount").value = "";
+  document.getElementById("finNote").value = "";
+  openStudentReceipt(st.id, newPayment.id);
+}
+
+function getAllowedSubjectsForCurrentUser() {
+  if (currentUser.role === "teacher") {
+    if (!currentUser.assignedClass) {
+      return currentUser.subjects || [];
+    }
+    return ALL_SUBJECTS;
+  }
+  return ALL_SUBJECTS;
+}
+
+function initReportsTab() {
+  const classFilter = document.getElementById("rClassFilter");
+  if (currentUser.role === "teacher" && currentUser.assignedClass) {
+    classFilter.innerHTML = `<option value="${escapeHtml(currentUser.assignedClass)}">${escapeHtml(currentUser.assignedClass)}</option>`;
+  } else {
+    classFilter.innerHTML = `<option value="ALL">All Classes</option>` + ALL_CLASSES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+  }
+
+  populateReportStudents();
+
+  const allowedSubjs = getAllowedSubjectsForCurrentUser();
+  const quickBox = document.getElementById("quickSubjects");
+  if (!allowedSubjs.length) {
+    quickBox.innerHTML = `<p style="color:#D32F2F;font-size:13px;">No subjects assigned to your profile yet. Go to <b>My Subjects</b> tab to add the subjects you teach.</p>`;
+  } else {
+    quickBox.innerHTML = allowedSubjs.map(sub => `<div class="chip" onclick="selectSubject('${escapeHtml(sub).replace(/'/g, "&#39;")}')">${escapeHtml(sub)}</div>`).join("");
+  }
+
+  const rcSelect = document.getElementById("rcStudent");
+  const eligibleStudents = (currentUser.role === "teacher" && currentUser.assignedClass)
+    ? students.filter(s => s.cls === currentUser.assignedClass)
+    : students;
+  rcSelect.innerHTML = eligibleStudents.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.cls)})</option>`).join("");
+
+  renderReports();
+  if (!(currentUser.role === "teacher" && !currentUser.assignedClass)) {
+    renderReportCard();
+  }
+}
+
+function populateReportStudents() {
+  const selectedClass = document.getElementById("rClassFilter").value;
+  let filtered = students;
+  if (currentUser.role === "teacher" && currentUser.assignedClass) {
+    filtered = students.filter(s => s.cls === currentUser.assignedClass);
+  } else if (selectedClass && selectedClass !== "ALL") {
+    filtered = students.filter(s => s.cls === selectedClass);
+  }
+  document.getElementById("rStudent").innerHTML = filtered.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.cls)})</option>`).join("");
+}
+
+function openSubjectPopup() {
+  const isUnassignedTeacher = currentUser.role === "teacher" && !currentUser.assignedClass;
+  document.getElementById("customSubjectPopupBox").classList.toggle("hidden", isUnassignedTeacher);
+  document.getElementById("subjectModal").classList.add("show");
+  renderSubjectPopup();
+}
+function closeSubjectPopup() {
+  document.getElementById("subjectModal").classList.remove("show");
+}
+function renderSubjectPopup() {
+  const query = document.getElementById("subjectSearch").value.toLowerCase();
+  const allowed = getAllowedSubjectsForCurrentUser().filter(s => s.toLowerCase().includes(query));
+  document.getElementById("subjectPopupList").innerHTML = allowed.length
+    ? allowed.map(s => `<div class="subj-item" onclick="selectSubject('${escapeHtml(s).replace(/'/g, "&#39;")}')"><b>${escapeHtml(s)}</b><span>Select</span></div>`).join("")
+    : `<p style="padding:10px;color:var(--muted);">No matching subject assigned to you.</p>`;
+}
+function selectSubject(sub) {
+  document.getElementById("rSubject").value = sub;
+  closeSubjectPopup();
+}
+function chooseCustomSubject() {
+  const val = document.getElementById("subjectCustom").value.trim();
+  if (!val) return;
+  if (!ALL_SUBJECTS.includes(val)) ALL_SUBJECTS.push(val);
+  saveAll();
+  selectSubject(val);
+}
+
+function getGrade(total) {
+  if (total >= 80) return "A";
+  if (total >= 70) return "B";
+  if (total >= 60) return "C";
+  return "F";
+}
+
+function calcTotal() {
+  const mid = Math.min(30, Math.max(0, Number(document.getElementById("rMid").value || 0)));
+  const end = Math.min(70, Math.max(0, Number(document.getElementById("rEnd").value || 0)));
+  const total = mid + end;
+  const grade = getGrade(total);
+  document.getElementById("calcBox").textContent = `Total: ${total} / 100 | Percentage: ${total}% | Grade: ${grade}`;
+}
+
+function addReport() {
+  const studentId = document.getElementById("rStudent").value;
+  const term = document.getElementById("rTerm").value;
+  const subject = document.getElementById("rSubject").value.trim();
+  const mid = Math.min(30, Math.max(0, Number(document.getElementById("rMid").value || 0)));
+  const end = Math.min(70, Math.max(0, Number(document.getElementById("rEnd").value || 0)));
+  const teacherComment = document.getElementById("rTeacherComment").value.trim();
+  const headComment = document.getElementById("rHeadComment").value.trim();
+
+  if (!studentId || !subject) return alert("Please select a student and a subject.");
+
+  const allowed = getAllowedSubjectsForCurrentUser();
+  if (!allowed.includes(subject)) {
+    return alert("You are only permitted to add marks for the subjects you teach.");
+  }
+
+  const st = students.find(s => s.id === studentId);
+  const total = mid + end;
+  const grade = getGrade(total);
+  const enteredByLabel = currentUser.role === "teacher"
+    ? (currentUser.assignedClass ? `${currentUser.name} (Class Teacher)` : `${currentUser.name} (Subject Teacher)`)
+    : `${currentUser.name} (${currentUser.role.toUpperCase()})`;
+
+  const existingIdx = reports.findIndex(r => r.studentId === studentId && r.term === term && r.subject === subject);
+  const record = {
+    id: existingIdx >= 0 ? reports[existingIdx].id : "r" + Date.now(),
+    studentId: st.id,
+    studentName: st.name,
+    cls: st.cls,
+    term,
+    subject,
+    mid,
+    end,
+    total,
+    grade,
+    teacherComment: teacherComment || (existingIdx >= 0 ? reports[existingIdx].teacherComment : ""),
+    headComment: headComment || (existingIdx >= 0 ? reports[existingIdx].headComment : ""),
+    enteredBy: enteredByLabel
+  };
+
+  if (existingIdx >= 0) reports[existingIdx] = record;
+  else reports.unshift(record);
+
+  saveAll();
+  renderReports();
+  updateOverallStats();
+  if (!(currentUser.role === "teacher" && !currentUser.assignedClass)) {
+    document.getElementById("rcStudent").value = st.id;
+    renderReportCard();
+  }
+
+  document.getElementById("rMid").value = "";
+  document.getElementById("rEnd").value = "";
+  document.getElementById("rTeacherComment").value = "";
+  alert(`Marks saved for ${st.name} (${subject})! Synced to Class Teacher, Headmaster, and Admin dashboards.`);
+}
+
+function renderReports() {
+  const isUnassignedTeacher = currentUser.role === "teacher" && !currentUser.assignedClass;
+  const isAssignedClassTeacher = currentUser.role === "teacher" && !!currentUser.assignedClass;
+
+  let visibleReports = reports;
+  if (isUnassignedTeacher) {
+    const mySubjs = currentUser.subjects || [];
+    visibleReports = reports.filter(r => mySubjs.includes(r.subject));
+  } else if (isAssignedClassTeacher) {
+    visibleReports = reports.filter(r => r.cls === currentUser.assignedClass);
+  }
+
+  const tbody = document.getElementById("reportTable");
+  tbody.innerHTML = visibleReports.map(r => `
+    <tr>
+      <td><b>${escapeHtml(r.studentName)}</b></td>
+      <td>${escapeHtml(r.cls)}</td>
+      <td>${escapeHtml(r.term)}</td>
+      <td><b>${escapeHtml(r.subject)}</b></td>
+      <td>${Number(r.mid)}</td>
+      <td>${Number(r.end)}</td>
+      <td><b>${Number(r.total)}</b></td>
+      <td class="grade-${escapeHtml(r.grade)}">${escapeHtml(r.grade)}</td>
+      <td>${escapeHtml(r.teacherComment || '-')}</td>
+      <td>${escapeHtml(r.headComment || '-')}</td>
+      <td><small>${escapeHtml(r.enteredBy || '-')}</small></td>
+      <td class="no-print">
+        <button class="small-btn" style="background:#FF8A00;" onclick="loadReportForEdit('${escapeHtml(r.id)}')">Edit</button>
+        <button class="small-btn red" onclick="deleteReport('${escapeHtml(r.id)}')">Del</button>
+      </td>
+    </tr>
+  `).join("");
+
+  const avg = visibleReports.length
+    ? (visibleReports.reduce((sum, r) => sum + Number(r.total), 0) / visibleReports.length).toFixed(1)
+    : "-";
+  document.getElementById("classAverage").textContent = `Average Score: ${avg}${avg !== '-' ? '%' : ''}`;
+}
+
+function loadReportForEdit(id) {
+  const r = reports.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById("rStudent").value = r.studentId;
+  document.getElementById("rTerm").value = r.term;
+  document.getElementById("rSubject").value = r.subject;
+  document.getElementById("rMid").value = r.mid;
+  document.getElementById("rEnd").value = r.end;
+  document.getElementById("rTeacherComment").value = r.teacherComment || "";
+  document.getElementById("rHeadComment").value = r.headComment || "";
+  calcTotal();
+  window.scrollTo({ top: 250, behavior: "smooth" });
+}
+
+function deleteReport(id) {
+  reports = reports.filter(r => r.id !== id);
+  saveAll();
+  renderReports();
+  updateOverallStats();
+  if (!(currentUser.role === "teacher" && !currentUser.assignedClass)) renderReportCard();
+}
+
+function clearReports() {
+  if (!confirm("Delete all visible reports?")) return;
+  if (currentUser.role === "teacher" && currentUser.assignedClass) {
+    reports = reports.filter(r => r.cls !== currentUser.assignedClass);
+  } else {
+    reports = [];
+  }
+  saveAll();
+  renderReports();
+  renderReportCard();
+  updateOverallStats();
+}
+
+function renderReportCard() {
+  if (currentUser.role === "teacher" && !currentUser.assignedClass) return;
+
+  const sId = document.getElementById("rcStudent").value;
+  const term = document.getElementById("rcTerm").value;
+  const st = students.find(s => s.id === sId);
+  const view = document.getElementById("reportCardView");
+
+  if (!st) {
+    view.innerHTML = "<p>No student selected.</p>";
+    return;
+  }
+
+  const stReports = reports.filter(r => r.studentId === st.id && r.term === term);
+  const totalScore = stReports.reduce((sum, r) => sum + Number(r.total), 0);
+  const avgScore = stReports.length ? (totalScore / stReports.length).toFixed(1) : 0;
+  const latestTeacherComment = stReports.map(r => r.teacherComment).filter(Boolean).pop() || "Good progress across subjects.";
+  const latestHeadComment = stReports.map(r => r.headComment).filter(Boolean).pop() || "Satisfactory result.";
+
+  view.innerHTML = `
+    <div class="rc-card">
+      <div class="rc-head">
+        <div class="rc-logo">MS</div>
+        <div>
+          <div class="rc-school">MY SCHOOL</div>
+          <div class="rc-sub">Creche to JHS 3 · Accra, Ghana</div>
+          <div class="rc-doc">TERMINAL REPORT CARD - ${escapeHtml(term.toUpperCase())}</div>
+        </div>
+      </div>
+      <div class="rc-info">
+        <div><small>STUDENT NAME</small><b>${escapeHtml(st.name)}</b></div>
+        <div><small>CLASS</small><b>${escapeHtml(st.cls)}</b></div>
+        <div><small>SUBJECTS GRADED</small><b>${stReports.length}</b></div>
+        <div><small>OVERALL AVERAGE</small><b>${avgScore}%</b></div>
+      </div>
+      <table class="rc-table">
+        <thead>
+          <tr><th>Subject</th><th>Mid-Term (30)</th><th>End-Term (70)</th><th>Total (100)</th><th>Grade</th><th>Teacher's Remark</th></tr>
+        </thead>
+        <tbody>
+          ${stReports.length ? stReports.map(r => `
+            <tr>
+              <td><b>${escapeHtml(r.subject)}</b></td>
+              <td>${Number(r.mid)}</td>
+              <td>${Number(r.end)}</td>
+              <td><b>${Number(r.total)}</b></td>
+              <td><b>${escapeHtml(r.grade)}</b></td>
+              <td>${escapeHtml(r.teacherComment || '-')}</td>
+            </tr>
+          `).join("") : `<tr><td colspan="6" style="text-align:center;">No marks recorded for ${escapeHtml(term)} yet.</td></tr>`}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">AGGREGATE / AVERAGE</td>
+            <td>${totalScore}</td>
+            <td>${getGrade(Number(avgScore))}</td>
+            <td>Average: ${avgScore}%</td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="rc-comments">
+        <small>CLASS TEACHER'S COMMENT</small>
+        <p>${escapeHtml(latestTeacherComment)}</p>
+      </div>
+      <div class="rc-comments">
+        <small>HEADMASTER'S COMMENT</small>
+        <p>${escapeHtml(latestHeadComment)}</p>
+      </div>
+      <div class="rc-sign">
+        <div><span></span><small>Class Teacher's Signature</small></div>
+        <div><span></span><small>Headmaster's Signature & Stamp</small></div>
+      </div>
+      <div class="rc-foot">Generated via My School Official Portal · ${new Date().toLocaleDateString("en-GB")}</div>
+    </div>
+  `;
+}
+
+function printReportCard() {
+  if (currentUser.role === "teacher" && !currentUser.assignedClass) {
+    alert("Report card printing is restricted to Assigned Class Teachers, Headmaster, and Admin.");
+    return;
+  }
+  window.print();
+}
+
+function renderMySubjects() {
+  const mySubjs = currentUser.subjects || [];
+  document.getElementById("mySubjectChips").innerHTML = ALL_SUBJECTS.map(sub => {
+    const sel = mySubjs.includes(sub) ? "selected" : "";
+    return `<div class="chip ${sel}" onclick="toggleMySubject('${escapeHtml(sub).replace(/'/g, "&#39;")}')">${escapeHtml(sub)}</div>`;
+  }).join("");
+
+  document.getElementById("mySubjectsList").innerHTML = mySubjs.length
+    ? mySubjs.map(s => `<span class="subject-chip green">${escapeHtml(s)}</span>`).join("")
+    : "<p style='color:var(--muted);'>No subjects selected yet.</p>";
+
+  document.getElementById("allSubjectsList").innerHTML = ALL_SUBJECTS.map(s => `<span class="subject-chip">${escapeHtml(s)}</span>`).join("");
+}
+
+function toggleMySubject(sub) {
+  if (!currentUser.subjects) currentUser.subjects = [];
+  if (currentUser.subjects.includes(sub)) {
+    currentUser.subjects = currentUser.subjects.filter(s => s !== sub);
+  } else {
+    currentUser.subjects.push(sub);
+  }
+  renderMySubjects();
+}
+
+function saveMySubjects() {
+  if (!currentUser.subjects) currentUser.subjects = [];
+  const extra = document.getElementById("myNewSubject").value.trim();
+  if (extra) {
+    if (!ALL_SUBJECTS.includes(extra)) ALL_SUBJECTS.push(extra);
+    if (!currentUser.subjects.includes(extra)) currentUser.subjects.push(extra);
+    document.getElementById("myNewSubject").value = "";
+  }
+  const tRecord = teachers.find(t => t.email.toLowerCase() === currentUser.email.toLowerCase());
+  if (tRecord) tRecord.subjects = [...currentUser.subjects];
+  sessionStorage.setItem("ms_currentUser", JSON.stringify(currentUser));
+  saveAll();
+  renderMySubjects();
+  updateOverallStats();
+  alert("Your subjects have been saved!");
+}
+</script>
+</body>
+</html>
